@@ -2,8 +2,10 @@
 """The demo plan, and putting it back.
 
     python3 demo/restore.py --print              the plan file on standard output
-    python3 demo/restore.py https://<server>/s/<token>
-                                                 replaces the plan of that edit link with the demo (RestorePlan)
+    python3 demo/restore.py https://<server>/s/<token> [--via http://127.0.0.1:8080]
+                                                 replaces the plan of that edit link with the demo (RestorePlan);
+                                                 --via sends it to that address instead (the server itself, inside its
+                                                 container: the link's own address may be out of reach from there)
 
 The demo is a plan anyone may change through an edit link (the start page offers it with --demo-url); a timer puts it back
 every night (2026-12-03, the user: "We will also make a demo plan which we restore nightly."). The dates start at the
@@ -87,9 +89,11 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def restore(link: str, plan: dict) -> str:
+def restore(link: str, plan: dict, via: str = "") -> str:
     """Opens the link (keeping its cookie), then replaces its plan. Returns the plan's address."""
     agent = {"User-Agent": "dutyplan-demo-restore/1"}  # a proxy in front may refuse urllib's own
+    if via:
+        link = urllib.parse.urljoin(via, urllib.parse.urlparse(link).path)
     opener = urllib.request.build_opener(NoRedirect)
     try:
         opener.open(urllib.request.Request(link, headers=agent))
@@ -118,8 +122,8 @@ def main(argv: list[str]) -> None:
     if argv == ["--print"]:
         json.dump(plan, sys.stdout, ensure_ascii=False, indent=1)
         print()
-    elif len(argv) == 1 and argv[0].startswith(("http://", "https://")):
-        print("demo: restored", restore(argv[0], plan))
+    elif len(argv) in (1, 3) and argv[0].startswith(("http://", "https://")) and (len(argv) == 1 or argv[1] == "--via"):
+        print("demo: restored", restore(argv[0], plan, argv[2] if len(argv) == 3 else ""))
     else:
         raise SystemExit(__doc__)
 

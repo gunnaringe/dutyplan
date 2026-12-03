@@ -20,7 +20,8 @@ func TestTheDemoIsRestoredThroughAnEditLink(t *testing.T) {
 	defer srv.Close()
 	link := e.link(kari, "spring", "edit")
 	for range 2 { // and again the next night
-		out, err := exec.Command(python, "../../demo/restore.py", srv.URL+"/s/"+link.Token).CombinedOutput()
+		// the link's own address (as on the start page), sent to the server itself
+		out, err := exec.Command(python, "../../demo/restore.py", "https://plan.example/s/"+link.Token, "--via", srv.URL).CombinedOutput()
 		if err != nil || !strings.Contains(string(out), "restored /o/choir/p/spring") {
 			t.Fatalf("restore.py: %v %s", err, out)
 		}
