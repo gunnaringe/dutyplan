@@ -1342,7 +1342,7 @@ const readOf = (r) => { const p = new URL(r.url()).pathname; return p.startsWith
       const pg = await c.newPage();
       watch(pg);
       let who = null;
-      await pg.route('**/dutyplan.v1.AccountService/Me', (route) => pb.answer(route, { login: true, user: who, signup: 'https://id.example.invalid/signup' }));
+      await pg.route('**/dutyplan.v1.AccountService/Me', (route) => pb.answer(route, { login: true, user: who, signup: 'https://id.example.invalid/signup', demo: who ? '' : 'https://plan.example.invalid/s/demo' }));
       let signInAt = '';
       await pg.route('**/auth/login**', (route) => { signInAt = route.request().url(); return route.fulfill({ body: 'sign-in', contentType: 'text/plain' }); });
       await pg.goto(base + '/o/sample-club?x=1');
@@ -1378,6 +1378,7 @@ const readOf = (r) => { const p = new URL(r.url()).pathname; return p.startsWith
       await pg.reload();
       await h1is(pg, 'Plan who does what, fairly');
       ok((await pg.getAttribute('.landing a.button', 'href')) === 'https://id.example.invalid/signup', 'the start page offers to create an account');
+      ok((await pg.getAttribute('.landing a.try-demo', 'href')) === 'https://plan.example.invalid/s/demo' && (await pg.innerText('.landing a.try-demo')) === 'Try the demo', 'the start page offers the demo');
       await pg.click('.landing button:has-text("Sign in")');
       await pg.waitForURL('**/auth/login**');
       ok(new URL(signInAt).searchParams.get('next') === '/o/sample-club?x=1', 'back to the same page after signing in: ' + signInAt);

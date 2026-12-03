@@ -32,6 +32,7 @@ type Login struct {
 	ClientSecret string
 	PublicURL    string // this app's address, e.g. https://dutyplan.example.org/ (the callback is <PublicURL>auth/callback)
 	SignupURL    string // optional: where someone without an account makes one (Pocket ID: <issuer>/signup); the start page offers it
+	DemoURL      string // optional: a share link to a demo plan (an edit link, restored every night); the start page offers «Try the demo»
 	// ClientIPHeader: the header a proxy in front puts the visitor's address in (CF-Connecting-IP behind Cloudflare), for the
 	// rate limits of those not signed in. Empty: the connection's address. Set it only when every request comes through that proxy.
 	ClientIPHeader string
@@ -61,6 +62,9 @@ func newAuth(opt Login, st *store.Store, log *slog.Logger) (*auth, error) {
 	}
 	if u, err := url.Parse(opt.SignupURL); opt.SignupURL != "" && (err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "") {
 		return nil, fmt.Errorf("login: the signup URL %q must be a whole address, like https://id.example.org/signup", opt.SignupURL)
+	}
+	if u, err := url.Parse(opt.DemoURL); opt.DemoURL != "" && (err != nil || (u.Scheme != "https" && u.Scheme != "http") || u.Host == "") {
+		return nil, fmt.Errorf("login: the demo URL %q must be a whole address, like https://dutyplan.example.org/s/<token>", opt.DemoURL)
 	}
 	if opt.Issuer == "" || opt.ClientID == "" {
 		return nil, errors.New("login: the issuer and the client id are needed")

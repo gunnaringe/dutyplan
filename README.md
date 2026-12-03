@@ -327,6 +327,7 @@ To build it yourself from `Dockerfile`: `podman build -t dutyplan .`, or `mise r
 | `--oidc-client-secret-file` | `$DUTYPLAN_OIDC_CLIENT_SECRET_FILE` | a file with the client's secret. |
 | `--public-url` | `$DUTYPLAN_PUBLIC_URL` | the address people open, e.g. `https://plan.example.org/`; the callback is `<address>auth/callback`. |
 | `--oidc-signup-url` | `$DUTYPLAN_OIDC_SIGNUP_URL` | where someone without an account makes one (Pocket ID: `<issuer>/signup`); the start page links it. |
+| `--demo-url` | `$DUTYPLAN_DEMO_URL` | an edit link to a demo plan; the start page offers it as *Try the demo*. See [`demo/README.md`](demo/README.md) for putting it back every night. |
 | `--client-ip-header` | `$DUTYPLAN_CLIENT_IP_HEADER` | the header a proxy in front puts the visitor's address in (`CF-Connecting-IP` behind Cloudflare), for the rate limits. Set it only when every request comes through that proxy. |
 | `--no-login` | `$DUTYPLAN_NO_LOGIN=1` | no signing in: everyone who reaches the address may do everything (see *Signing in*). |
 

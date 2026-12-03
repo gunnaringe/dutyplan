@@ -2446,7 +2446,9 @@ type MeResponse struct {
 	User  *User   `protobuf:"bytes,2,opt,name=user,proto3" json:"user,omitempty"`
 	Links []*Link `protobuf:"bytes,3,rep,name=links,proto3" json:"links,omitempty"`
 	// where to make an account, if the server says
-	Signup        string `protobuf:"bytes,4,opt,name=signup,proto3" json:"signup,omitempty"`
+	Signup string `protobuf:"bytes,4,opt,name=signup,proto3" json:"signup,omitempty"`
+	// a link to a plan anyone may try (the start page's «Try the demo»), if the server says
+	Demo          string `protobuf:"bytes,5,opt,name=demo,proto3" json:"demo,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2505,6 +2507,13 @@ func (x *MeResponse) GetLinks() []*Link {
 func (x *MeResponse) GetSignup() string {
 	if x != nil {
 		return x.Signup
+	}
+	return ""
+}
+
+func (x *MeResponse) GetDemo() string {
+	if x != nil {
+		return x.Demo
 	}
 	return ""
 }
@@ -11934,13 +11943,14 @@ const file_dutyplan_v1_dutyplan_proto_rawDesc = "" +
 	"\x0eHealthResponse\x12\x0e\n" +
 	"\x02ok\x18\x01 \x01(\bR\x02ok\x12\x18\n" +
 	"\aplanner\x18\x02 \x01(\bR\aplanner\"\v\n" +
-	"\tMeRequest\"\x8a\x01\n" +
+	"\tMeRequest\"\x9e\x01\n" +
 	"\n" +
 	"MeResponse\x12\x14\n" +
 	"\x05login\x18\x01 \x01(\bR\x05login\x12%\n" +
 	"\x04user\x18\x02 \x01(\v2\x11.dutyplan.v1.UserR\x04user\x12'\n" +
 	"\x05links\x18\x03 \x03(\v2\x11.dutyplan.v1.LinkR\x05links\x12\x16\n" +
-	"\x06signup\x18\x04 \x01(\tR\x06signup\"\x11\n" +
+	"\x06signup\x18\x04 \x01(\tR\x06signup\x12\x12\n" +
+	"\x04demo\x18\x05 \x01(\tR\x04demo\"\x11\n" +
 	"\x0fListOrgsRequest\"8\n" +
 	"\x10ListOrgsResponse\x12$\n" +
 	"\x04orgs\x18\x01 \x03(\v2\x10.dutyplan.v1.OrgR\x04orgs\"&\n" +

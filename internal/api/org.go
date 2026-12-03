@@ -66,6 +66,7 @@ func (s accountSvc) Me(ctx context.Context, _ *connect.Request[v1.MeRequest]) (*
 		m.User = &v1.User{Name: u.Name, Email: u.Email}
 	}
 	m.Signup = s.auth.opt.SignupURL
+	m.Demo = s.auth.opt.DemoURL
 	return res(m)
 }
 
