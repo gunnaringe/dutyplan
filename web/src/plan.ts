@@ -4,7 +4,7 @@ import { live, render } from './main';
 import { ask, rememberPlan, shareDialog, viewOnly } from './org';
 import { ME, dropdown, go, link, linkBtn, me } from './shell';
 import { addRow, closeBtn, enterMovesOn, field, foot, infoBtn, keyed, modal, reopened } from './ui';
-import { MAX_EVERY, addDays, clock, csvCell, download, enc, fmtDate, fmtShortDate, fmtTime, repeatDates } from './util';
+import { MAX_EVERY, addDays, clock, csvCell, download, enc, fmtDate, fmtShortDate, fmtTime, pickPlanFile, planFileText, repeatDates } from './util';
 
 // ---- the plan page: one table ----------------------------------------------------------------------------------------
 // Events across. From the top: the event details (rows the plan defines), the tasks with the places each event needs, the
@@ -1229,6 +1229,23 @@ export async function pagePlan(r, org, people) {
       h('p', { class: 'small' }, prioritySummary(weights), ' · ', linkBtn(t('prio.change'), () => { dlg.close(); prioritiesDialog(); })),
       h('h3', {}, t('run.history')),
       runs.length ? h('table', { class: 'mini' }, h('tbody', {}, runRows)) : h('p', { class: 'muted small' }, t('run.no_history')),
+      h('h3', {}, t('file.title'), ' ', infoBtn(t('file.title'), [t('file.info'), t('file.info_replace')])),
+      h('div', { class: 'row-inline file-buttons' },
+        h('button', { type: 'button', class: 'ghost save-file', onclick: async () => {
+          let text = '';
+          if (await write(async () => { text = planFileText(await call(Plan.getPlanFile, { org: r.org, plan: r.plan }, 'file')); })) {
+            download(`${r.plan}.plan.json`, text, 'application/json');
+            say(t('file.saved'));
+          }
+        } }, t('file.save')),
+        org.level === 'view' || org.level === 'answer' ? '' : h('button', { type: 'button', class: 'ghost replace-file', onclick: async () => {
+          const file = await pickPlanFile();
+          if (!file) return;
+          if (await write(async () => {
+            await confirmed(t('file.replace'), t('file.replace_confirm', { name: plan.name, file: file.name }), t('file.replace_yes'));
+            await call(Plan.restorePlan, { org: r.org, plan: r.plan, file: file.plan });
+          })) { dlg.close(); await render(); say(t('file.replaced', { name: plan.name })); }
+        } }, t('file.replace'))),
       foot(h('button', { type: 'button', class: 'danger', onclick: async () => {
         if (await write(async () => { await confirmed(t('settings.delete'), t('settings.delete_confirm', { name: plan.name }), t('common.delete')); await call(Plan.deletePlan, { org: r.org, plan: r.plan }); })) { dlg.close(); go(`/o/${enc(r.org)}`); say(t('settings.deleted', { name: plan.name })); }
       } }, t('settings.delete')), closeBtn())), 'settings', 0);

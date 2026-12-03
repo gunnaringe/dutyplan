@@ -88,6 +88,8 @@ func requireFormat(gate func(http.Handler) http.Handler, next http.Handler) http
 		max := int64(64 << 10)
 		if p, ok := procs[r.URL.Path]; ok && p.big {
 			max = 512 << 10
+		} else if ok && p.file {
+			max = MaxPlanFileBytes
 		}
 		raw, err := io.ReadAll(http.MaxBytesReader(w, r.Body, max))
 		if err != nil {
@@ -98,6 +100,10 @@ func requireFormat(gate func(http.Handler) http.Handler, next http.Handler) http
 		gated.ServeHTTP(w, r)
 	})
 }
+
+// MaxPlanFileBytes is the largest body of ImportPlan and RestorePlan: a plan file. A plan of 200 people and 100 events, all
+// answered, is about 0.9 MB as JSON (about a third as binary, which the page sends).
+const MaxPlanFileBytes = 8 << 20
 
 // out fills a response message from a value of the store or the planner, through their JSON (the proto mirrors it field
 // by field). A field the message does not have is an error, so the two cannot drift apart unnoticed (rpc_test.go).

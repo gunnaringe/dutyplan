@@ -3,7 +3,8 @@ import { h, icon, locale, say, store } from './core';
 import { render } from './main';
 import { ME, deadLink, dropdown, go, initials, link } from './shell';
 import { closeBtn, field, foot, infoBtn, modal, setRefreshKey } from './ui';
-import { enc } from './util';
+import type { PlanFile } from './gen/dutyplan/v1/dutyplan_pb';
+import { enc, pickPlanFile } from './util';
 
 // ---- the start page and the organisation ----------------------------------------------------------------------------
 
@@ -41,17 +42,47 @@ export async function pageOrg(r, org) {
 
   if (copied && (copied.org !== r.org || !plans.some((p) => p.slug === copied!.slug))) copied = null;
 
-  // A new plan copies the people and tasks of another plan (the newest by default), or starts empty.
+  // A new plan copies the people and tasks of another plan (the newest by default), starts empty, or is a plan file from
+  // this or another server (2026-12-03, the user: "make a import/export feature for a plan"); the file's name fills in the
+  // name when none is typed.
   function newPlanForm() {
     const name = h('input', { type: 'text', placeholder: t('org.new_plan_placeholder'), maxlength: '80', required: true, 'aria-label': t('org.new_plan_placeholder') });
-    const from = plans.length ? h('select', { 'aria-label': t('org.copy_from') },
+    let file: { name: string; plan: PlanFile } | null = null;
+    const chosen = h('span', { class: 'small muted file-name' });
+    const choose = async () => {
+      try {
+        const f = await pickPlanFile();
+        if (!f) return;
+        file = f;
+        chosen.textContent = f.name;
+        if (!name.value.trim()) name.value = f.plan.name;
+        say('');
+      } catch (e) {
+        say(e.message, 'err');
+      }
+    };
+    const pick = h('button', { type: 'button', class: 'ghost pick-file', hidden: true, onclick: choose }, t('org.choose_file'));
+    const from = h('select', { 'aria-label': t('org.copy_from'), onchange: () => {
+      const isFile = from.value === FROM_FILE;
+      pick.hidden = !isFile;
+      chosen.hidden = !isFile;
+      if (isFile && !file) choose();
+    } },
       plans.map((p, i) => h('option', { value: p.slug, selected: i === 0 }, t('org.copy_from_plan', { name: p.name }))),
-      h('option', { value: '' }, t('org.start_empty'))) : null;
+      h('option', { value: '' }, t('org.start_empty')),
+      h('option', { value: FROM_FILE }, t('org.from_file'))) as HTMLSelectElement;
     return h('form', { class: 'row new-plan', onsubmit: async (e) => {
       e.preventDefault();
       let p;
-      if (await write(async () => { p = await call(Plan.createPlan, { org: r.org, name: name.value, from: from ? from.value : '' }, 'plan'); })) go(`/o/${enc(r.org)}/p/${enc(p.slug)}`);
-    } }, name, from || '', from ? infoBtn(t('org.copy_from'), [t('org.copy_from_info')]) : '', h('button', { type: 'submit' }, t('common.create')));
+      if (from.value === FROM_FILE) {
+        if (!file) return choose();
+        const plan = file.plan;
+        if (await write(async () => { p = await call(Plan.importPlan, { org: r.org, name: name.value, file: plan }, 'plan'); })) go(`/o/${enc(r.org)}/p/${enc(p.slug)}`);
+        return;
+      }
+      if (await write(async () => { p = await call(Plan.createPlan, { org: r.org, name: name.value, from: from.value }, 'plan'); })) go(`/o/${enc(r.org)}/p/${enc(p.slug)}`);
+    } }, name, from, pick, chosen, infoBtn(t('org.copy_from'), plans.length ? [t('org.copy_from_info'), t('org.from_file_info')] : [t('org.from_file_info')]),
+    h('button', { type: 'submit' }, t('common.create')));
   }
 
   // ⋯ Duplicate: a copy of the plan under a new name, with or without its filled-in table. The copy is not opened: it is
@@ -96,6 +127,8 @@ export async function pageOrg(r, org) {
     viewOnly(org));
   return root;
 }
+// the choice «From a file…» of a new plan (a slug never has a space)
+const FROM_FILE = ' file';
 // the plan just duplicated, marked in the list until it is opened, deleted or the organisation is left
 let copied: { org: string; slug: string } | null = null;
 

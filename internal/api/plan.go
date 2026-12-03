@@ -30,6 +30,40 @@ func (s planSvc) DuplicatePlan(ctx context.Context, req *connect.Request[v1.Dupl
 	return conv[v1.DuplicatePlanResponse](s.server, map[string]any{"plan": p}, err)
 }
 
+// GetPlanFile gives the whole plan as a file.
+func (s planSvc) GetPlanFile(ctx context.Context, req *connect.Request[v1.GetPlanFileRequest]) (*connect.Response[v1.GetPlanFileResponse], error) {
+	f, err := s.st.ExportPlan(ctx, req.Msg.Org, req.Msg.Plan)
+	return conv[v1.GetPlanFileResponse](s.server, map[string]any{"file": f}, err)
+}
+
+// planFile is the request's file as the store takes it.
+func planFile(m *v1.PlanFile) (store.PlanFile, error) {
+	var f store.PlanFile
+	if m == nil {
+		return f, invalid("give the file")
+	}
+	return f, in(m, &f)
+}
+
+// ImportPlan makes a plan from a file.
+func (s planSvc) ImportPlan(ctx context.Context, req *connect.Request[v1.ImportPlanRequest]) (*connect.Response[v1.ImportPlanResponse], error) {
+	f, err := planFile(req.Msg.File)
+	if err != nil {
+		return nil, fail(s.log, err)
+	}
+	p, err := s.st.ImportPlan(ctx, req.Msg.Org, req.Msg.Name, f)
+	return conv[v1.ImportPlanResponse](s.server, map[string]any{"plan": p}, err)
+}
+
+// RestorePlan replaces everything in a plan with a file.
+func (s planSvc) RestorePlan(ctx context.Context, req *connect.Request[v1.RestorePlanRequest]) (*connect.Response[v1.RestorePlanResponse], error) {
+	f, err := planFile(req.Msg.File)
+	if err != nil {
+		return nil, fail(s.log, err)
+	}
+	return done[v1.RestorePlanResponse](s.server, s.st.RestorePlan(ctx, req.Msg.Org, req.Msg.Plan, f))
+}
+
 func (s planSvc) GetPlan(ctx context.Context, req *connect.Request[v1.GetPlanRequest]) (*connect.Response[v1.GetPlanResponse], error) {
 	p, err := s.st.GetPlan(ctx, req.Msg.Org, req.Msg.Plan)
 	return conv[v1.GetPlanResponse](s.server, map[string]any{"plan": p}, err)

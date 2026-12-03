@@ -156,6 +156,12 @@ const (
 	// PlanServiceDuplicatePlanProcedure is the fully-qualified name of the PlanService's DuplicatePlan
 	// RPC.
 	PlanServiceDuplicatePlanProcedure = "/dutyplan.v1.PlanService/DuplicatePlan"
+	// PlanServiceGetPlanFileProcedure is the fully-qualified name of the PlanService's GetPlanFile RPC.
+	PlanServiceGetPlanFileProcedure = "/dutyplan.v1.PlanService/GetPlanFile"
+	// PlanServiceImportPlanProcedure is the fully-qualified name of the PlanService's ImportPlan RPC.
+	PlanServiceImportPlanProcedure = "/dutyplan.v1.PlanService/ImportPlan"
+	// PlanServiceRestorePlanProcedure is the fully-qualified name of the PlanService's RestorePlan RPC.
+	PlanServiceRestorePlanProcedure = "/dutyplan.v1.PlanService/RestorePlan"
 	// PlanServiceGetPlanProcedure is the fully-qualified name of the PlanService's GetPlan RPC.
 	PlanServiceGetPlanProcedure = "/dutyplan.v1.PlanService/GetPlan"
 	// PlanServiceRenamePlanProcedure is the fully-qualified name of the PlanService's RenamePlan RPC.
@@ -1369,6 +1375,14 @@ type PlanServiceClient interface {
 	// A copy of a plan under a new name: its people and tasks, and with `table` its events, details, places, names set by
 	// hand, selections, answers, notes and weights. Drafts and links are never copied. Members only.
 	DuplicatePlan(context.Context, *connect.Request[v1.DuplicatePlanRequest]) (*connect.Response[v1.DuplicatePlanResponse], error)
+	// The whole plan as a file (PlanFile), to keep or to move to another server: no drafts and no links.
+	GetPlanFile(context.Context, *connect.Request[v1.GetPlanFileRequest]) (*connect.Response[v1.GetPlanFileResponse], error)
+	// Make a plan from a file (PlanFile); its slug comes from the name. Checked as strictly as the calls that make the same
+	// things one by one, all or nothing. Members only.
+	ImportPlan(context.Context, *connect.Request[v1.ImportPlanRequest]) (*connect.Response[v1.ImportPlanResponse], error)
+	// Replace everything in a plan with a file (PlanFile): its name, address and links stay, its drafts are deleted. Refused
+	// while a run is in progress. It cannot be undone. Edit link.
+	RestorePlan(context.Context, *connect.Request[v1.RestorePlanRequest]) (*connect.Response[v1.RestorePlanResponse], error)
 	// One plan.
 	GetPlan(context.Context, *connect.Request[v1.GetPlanRequest]) (*connect.Response[v1.GetPlanResponse], error)
 	// Rename a plan; the slug stays.
@@ -1449,6 +1463,24 @@ func NewPlanServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			httpClient,
 			baseURL+PlanServiceDuplicatePlanProcedure,
 			connect.WithSchema(planServiceMethods.ByName("DuplicatePlan")),
+			connect.WithClientOptions(opts...),
+		),
+		getPlanFile: connect.NewClient[v1.GetPlanFileRequest, v1.GetPlanFileResponse](
+			httpClient,
+			baseURL+PlanServiceGetPlanFileProcedure,
+			connect.WithSchema(planServiceMethods.ByName("GetPlanFile")),
+			connect.WithClientOptions(opts...),
+		),
+		importPlan: connect.NewClient[v1.ImportPlanRequest, v1.ImportPlanResponse](
+			httpClient,
+			baseURL+PlanServiceImportPlanProcedure,
+			connect.WithSchema(planServiceMethods.ByName("ImportPlan")),
+			connect.WithClientOptions(opts...),
+		),
+		restorePlan: connect.NewClient[v1.RestorePlanRequest, v1.RestorePlanResponse](
+			httpClient,
+			baseURL+PlanServiceRestorePlanProcedure,
+			connect.WithSchema(planServiceMethods.ByName("RestorePlan")),
 			connect.WithClientOptions(opts...),
 		),
 		getPlan: connect.NewClient[v1.GetPlanRequest, v1.GetPlanResponse](
@@ -1609,6 +1641,9 @@ type planServiceClient struct {
 	listPlans        *connect.Client[v1.ListPlansRequest, v1.ListPlansResponse]
 	createPlan       *connect.Client[v1.CreatePlanRequest, v1.CreatePlanResponse]
 	duplicatePlan    *connect.Client[v1.DuplicatePlanRequest, v1.DuplicatePlanResponse]
+	getPlanFile      *connect.Client[v1.GetPlanFileRequest, v1.GetPlanFileResponse]
+	importPlan       *connect.Client[v1.ImportPlanRequest, v1.ImportPlanResponse]
+	restorePlan      *connect.Client[v1.RestorePlanRequest, v1.RestorePlanResponse]
 	getPlan          *connect.Client[v1.GetPlanRequest, v1.GetPlanResponse]
 	renamePlan       *connect.Client[v1.RenamePlanRequest, v1.RenamePlanResponse]
 	deletePlan       *connect.Client[v1.DeletePlanRequest, v1.DeletePlanResponse]
@@ -1649,6 +1684,21 @@ func (c *planServiceClient) CreatePlan(ctx context.Context, req *connect.Request
 // DuplicatePlan calls dutyplan.v1.PlanService.DuplicatePlan.
 func (c *planServiceClient) DuplicatePlan(ctx context.Context, req *connect.Request[v1.DuplicatePlanRequest]) (*connect.Response[v1.DuplicatePlanResponse], error) {
 	return c.duplicatePlan.CallUnary(ctx, req)
+}
+
+// GetPlanFile calls dutyplan.v1.PlanService.GetPlanFile.
+func (c *planServiceClient) GetPlanFile(ctx context.Context, req *connect.Request[v1.GetPlanFileRequest]) (*connect.Response[v1.GetPlanFileResponse], error) {
+	return c.getPlanFile.CallUnary(ctx, req)
+}
+
+// ImportPlan calls dutyplan.v1.PlanService.ImportPlan.
+func (c *planServiceClient) ImportPlan(ctx context.Context, req *connect.Request[v1.ImportPlanRequest]) (*connect.Response[v1.ImportPlanResponse], error) {
+	return c.importPlan.CallUnary(ctx, req)
+}
+
+// RestorePlan calls dutyplan.v1.PlanService.RestorePlan.
+func (c *planServiceClient) RestorePlan(ctx context.Context, req *connect.Request[v1.RestorePlanRequest]) (*connect.Response[v1.RestorePlanResponse], error) {
+	return c.restorePlan.CallUnary(ctx, req)
 }
 
 // GetPlan calls dutyplan.v1.PlanService.GetPlan.
@@ -1786,6 +1836,14 @@ type PlanServiceHandler interface {
 	// A copy of a plan under a new name: its people and tasks, and with `table` its events, details, places, names set by
 	// hand, selections, answers, notes and weights. Drafts and links are never copied. Members only.
 	DuplicatePlan(context.Context, *connect.Request[v1.DuplicatePlanRequest]) (*connect.Response[v1.DuplicatePlanResponse], error)
+	// The whole plan as a file (PlanFile), to keep or to move to another server: no drafts and no links.
+	GetPlanFile(context.Context, *connect.Request[v1.GetPlanFileRequest]) (*connect.Response[v1.GetPlanFileResponse], error)
+	// Make a plan from a file (PlanFile); its slug comes from the name. Checked as strictly as the calls that make the same
+	// things one by one, all or nothing. Members only.
+	ImportPlan(context.Context, *connect.Request[v1.ImportPlanRequest]) (*connect.Response[v1.ImportPlanResponse], error)
+	// Replace everything in a plan with a file (PlanFile): its name, address and links stay, its drafts are deleted. Refused
+	// while a run is in progress. It cannot be undone. Edit link.
+	RestorePlan(context.Context, *connect.Request[v1.RestorePlanRequest]) (*connect.Response[v1.RestorePlanResponse], error)
 	// One plan.
 	GetPlan(context.Context, *connect.Request[v1.GetPlanRequest]) (*connect.Response[v1.GetPlanResponse], error)
 	// Rename a plan; the slug stays.
@@ -1862,6 +1920,24 @@ func NewPlanServiceHandler(svc PlanServiceHandler, opts ...connect.HandlerOption
 		PlanServiceDuplicatePlanProcedure,
 		svc.DuplicatePlan,
 		connect.WithSchema(planServiceMethods.ByName("DuplicatePlan")),
+		connect.WithHandlerOptions(opts...),
+	)
+	planServiceGetPlanFileHandler := connect.NewUnaryHandler(
+		PlanServiceGetPlanFileProcedure,
+		svc.GetPlanFile,
+		connect.WithSchema(planServiceMethods.ByName("GetPlanFile")),
+		connect.WithHandlerOptions(opts...),
+	)
+	planServiceImportPlanHandler := connect.NewUnaryHandler(
+		PlanServiceImportPlanProcedure,
+		svc.ImportPlan,
+		connect.WithSchema(planServiceMethods.ByName("ImportPlan")),
+		connect.WithHandlerOptions(opts...),
+	)
+	planServiceRestorePlanHandler := connect.NewUnaryHandler(
+		PlanServiceRestorePlanProcedure,
+		svc.RestorePlan,
+		connect.WithSchema(planServiceMethods.ByName("RestorePlan")),
 		connect.WithHandlerOptions(opts...),
 	)
 	planServiceGetPlanHandler := connect.NewUnaryHandler(
@@ -2022,6 +2098,12 @@ func NewPlanServiceHandler(svc PlanServiceHandler, opts ...connect.HandlerOption
 			planServiceCreatePlanHandler.ServeHTTP(w, r)
 		case PlanServiceDuplicatePlanProcedure:
 			planServiceDuplicatePlanHandler.ServeHTTP(w, r)
+		case PlanServiceGetPlanFileProcedure:
+			planServiceGetPlanFileHandler.ServeHTTP(w, r)
+		case PlanServiceImportPlanProcedure:
+			planServiceImportPlanHandler.ServeHTTP(w, r)
+		case PlanServiceRestorePlanProcedure:
+			planServiceRestorePlanHandler.ServeHTTP(w, r)
 		case PlanServiceGetPlanProcedure:
 			planServiceGetPlanHandler.ServeHTTP(w, r)
 		case PlanServiceRenamePlanProcedure:
@@ -2091,6 +2173,18 @@ func (UnimplementedPlanServiceHandler) CreatePlan(context.Context, *connect.Requ
 
 func (UnimplementedPlanServiceHandler) DuplicatePlan(context.Context, *connect.Request[v1.DuplicatePlanRequest]) (*connect.Response[v1.DuplicatePlanResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("dutyplan.v1.PlanService.DuplicatePlan is not implemented"))
+}
+
+func (UnimplementedPlanServiceHandler) GetPlanFile(context.Context, *connect.Request[v1.GetPlanFileRequest]) (*connect.Response[v1.GetPlanFileResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("dutyplan.v1.PlanService.GetPlanFile is not implemented"))
+}
+
+func (UnimplementedPlanServiceHandler) ImportPlan(context.Context, *connect.Request[v1.ImportPlanRequest]) (*connect.Response[v1.ImportPlanResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("dutyplan.v1.PlanService.ImportPlan is not implemented"))
+}
+
+func (UnimplementedPlanServiceHandler) RestorePlan(context.Context, *connect.Request[v1.RestorePlanRequest]) (*connect.Response[v1.RestorePlanResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("dutyplan.v1.PlanService.RestorePlan is not implemented"))
 }
 
 func (UnimplementedPlanServiceHandler) GetPlan(context.Context, *connect.Request[v1.GetPlanRequest]) (*connect.Response[v1.GetPlanResponse], error) {
