@@ -153,7 +153,7 @@ it are under *Advanced*, with defaults that work and limits that keep them sane.
 page opens with it; with nothing pinned it opens with the newest. The earlier drafts are under ⚙,
 with what matters and the plan's name.
 
-![Plan settings: the name, what matters and the earlier drafts](docs/img/11-settings.png)
+![Plan settings: the name, what matters, the earlier drafts and the plan file](docs/img/11-settings.png)
 
 **A new plan from the last one.** On the organisation's page a new plan copies the people and tasks of another plan (the newest
 by default), or starts empty. **⋯ Duplicate** makes a copy of a plan; tick *Keep the filled-in table* to bring its dates, places,
@@ -176,6 +176,15 @@ a message or an e-mail. Nothing is sent anywhere: the page makes both from what 
 
 ![Export in View: a file for a spreadsheet, or the plan as text](docs/img/22-export.png)
 ![View on a phone: a card per event](docs/img/17-view-phone.png)
+
+**A plan as a file.** *⚙ Plan settings → Save as a file* saves the whole plan as one file (`<plan>.plan.json`): the people,
+tasks, sections, combinations, details rows, events with their places, the names set by hand or locked, the selections, the
+answers and notes, and the weighting. Drafts and links are not in it; a finished plan travels whole all the same, since
+*We’re done* locks every name. On the organisation page, *New plan → From a file…* makes a plan from such a file, on the same
+server or another one; *Replace from a file* (in Plan settings) puts a file in place of everything in a plan, keeping its name,
+address and links. See *Moving to your own server* below.
+
+![A new plan from a plan file](docs/img/24-plan-file.png)
 
 **The organisation.** An organisation's page lists its plans, and is where it is renamed or deleted.
 
@@ -351,6 +360,18 @@ removed when a new one starts.
 
 Deleting a plan removes its events, its details rows, the answers people gave for them, what was set by hand, the selections and
 the drafts. Deleting an organisation removes everything in it; the deletion is written to the server's log (standard error).
+
+### Moving to your own server
+
+A plan moves between servers as a plan file, so you can start on a hosted server and move to your own (or back):
+
+1. On the old server, open the plan and choose *⚙ Plan settings → Save as a file*.
+2. On your own server (see *Quick start*), make an organisation, then *New plan → From a file…* and choose the file.
+3. Share the new plan again: links are tied to a server, so they do not move with the plan.
+
+The file is JSON, the `PlanFile` message of [the API's schema](proto/dutyplan/v1/dutyplan.proto); a script can do the same with
+`PlanService/GetPlanFile`, `ImportPlan` and `RestorePlan` (see [`web/llms.txt`](web/llms.txt)). A file is checked like
+everything else that comes in, and taken whole or not at all.
 
 ## Development
 

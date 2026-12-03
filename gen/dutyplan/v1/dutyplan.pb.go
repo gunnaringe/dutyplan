@@ -6208,6 +6208,437 @@ func (x *DuplicatePlanResponse) GetPlan() *Plan {
 	return nil
 }
 
+type GetPlanFileRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Org           string                 `protobuf:"bytes,1,opt,name=org,proto3" json:"org,omitempty"`
+	Plan          string                 `protobuf:"bytes,2,opt,name=plan,proto3" json:"plan,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPlanFileRequest) Reset() {
+	*x = GetPlanFileRequest{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[107]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPlanFileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPlanFileRequest) ProtoMessage() {}
+
+func (x *GetPlanFileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[107]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPlanFileRequest.ProtoReflect.Descriptor instead.
+func (*GetPlanFileRequest) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{107}
+}
+
+func (x *GetPlanFileRequest) GetOrg() string {
+	if x != nil {
+		return x.Org
+	}
+	return ""
+}
+
+func (x *GetPlanFileRequest) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+type GetPlanFileResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	File          *PlanFile              `protobuf:"bytes,1,opt,name=file,proto3" json:"file,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetPlanFileResponse) Reset() {
+	*x = GetPlanFileResponse{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[108]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetPlanFileResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetPlanFileResponse) ProtoMessage() {}
+
+func (x *GetPlanFileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[108]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetPlanFileResponse.ProtoReflect.Descriptor instead.
+func (*GetPlanFileResponse) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{108}
+}
+
+func (x *GetPlanFileResponse) GetFile() *PlanFile {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+type ImportPlanRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Org   string                 `protobuf:"bytes,1,opt,name=org,proto3" json:"org,omitempty"`
+	// the new plan's name; empty: the file's
+	Name          string    `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	File          *PlanFile `protobuf:"bytes,3,opt,name=file,proto3" json:"file,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImportPlanRequest) Reset() {
+	*x = ImportPlanRequest{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[109]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportPlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportPlanRequest) ProtoMessage() {}
+
+func (x *ImportPlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[109]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportPlanRequest.ProtoReflect.Descriptor instead.
+func (*ImportPlanRequest) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{109}
+}
+
+func (x *ImportPlanRequest) GetOrg() string {
+	if x != nil {
+		return x.Org
+	}
+	return ""
+}
+
+func (x *ImportPlanRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ImportPlanRequest) GetFile() *PlanFile {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+type ImportPlanResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Plan          *Plan                  `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImportPlanResponse) Reset() {
+	*x = ImportPlanResponse{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[110]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportPlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportPlanResponse) ProtoMessage() {}
+
+func (x *ImportPlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[110]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportPlanResponse.ProtoReflect.Descriptor instead.
+func (*ImportPlanResponse) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{110}
+}
+
+func (x *ImportPlanResponse) GetPlan() *Plan {
+	if x != nil {
+		return x.Plan
+	}
+	return nil
+}
+
+type RestorePlanRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Org           string                 `protobuf:"bytes,1,opt,name=org,proto3" json:"org,omitempty"`
+	Plan          string                 `protobuf:"bytes,2,opt,name=plan,proto3" json:"plan,omitempty"`
+	File          *PlanFile              `protobuf:"bytes,3,opt,name=file,proto3" json:"file,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestorePlanRequest) Reset() {
+	*x = RestorePlanRequest{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[111]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestorePlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestorePlanRequest) ProtoMessage() {}
+
+func (x *RestorePlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[111]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestorePlanRequest.ProtoReflect.Descriptor instead.
+func (*RestorePlanRequest) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{111}
+}
+
+func (x *RestorePlanRequest) GetOrg() string {
+	if x != nil {
+		return x.Org
+	}
+	return ""
+}
+
+func (x *RestorePlanRequest) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *RestorePlanRequest) GetFile() *PlanFile {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+type RestorePlanResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RestorePlanResponse) Reset() {
+	*x = RestorePlanResponse{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[112]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RestorePlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RestorePlanResponse) ProtoMessage() {}
+
+func (x *RestorePlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[112]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RestorePlanResponse.ProtoReflect.Descriptor instead.
+func (*RestorePlanResponse) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{112}
+}
+
+// A whole plan as a file: this message as JSON (the proto's field names) is what GetPlanFile gives and ImportPlan and
+// RestorePlan take. Ids only mean something inside the file (each kind counts from 1), and the order of a list is the
+// order on the page. Drafts and links are never in it.
+type PlanFile struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// "dutyplan.plan"
+	Format string `protobuf:"bytes,1,opt,name=format,proto3" json:"format,omitempty"`
+	// 1
+	Version int32  `protobuf:"varint,2,opt,name=version,proto3" json:"version,omitempty"`
+	Name    string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	// the planner's weighting: only what differs from the default
+	Weights map[string]float64 `protobuf:"bytes,4,rep,name=weights,proto3" json:"weights,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"fixed64,2,opt,name=value"`
+	// the headings of Availability
+	PersonSections []*PlanFile_Section `protobuf:"bytes,5,rep,name=person_sections,json=personSections,proto3" json:"person_sections,omitempty"`
+	People         []*PlanFile_Person  `protobuf:"bytes,6,rep,name=people,proto3" json:"people,omitempty"`
+	// the headings of Tasks
+	TaskSections []*PlanFile_Section `protobuf:"bytes,7,rep,name=task_sections,json=taskSections,proto3" json:"task_sections,omitempty"`
+	Tasks        []*PlanFile_Task    `protobuf:"bytes,8,rep,name=tasks,proto3" json:"tasks,omitempty"`
+	// pairs of tasks on the same event; no pair = bad
+	Combinations []*PlanFile_Combination `protobuf:"bytes,9,rep,name=combinations,proto3" json:"combinations,omitempty"`
+	// the details rows
+	Fields        []*PlanFile_Field `protobuf:"bytes,10,rep,name=fields,proto3" json:"fields,omitempty"`
+	Events        []*PlanFile_Event `protobuf:"bytes,11,rep,name=events,proto3" json:"events,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile) Reset() {
+	*x = PlanFile{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[113]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile) ProtoMessage() {}
+
+func (x *PlanFile) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[113]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile.ProtoReflect.Descriptor instead.
+func (*PlanFile) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113}
+}
+
+func (x *PlanFile) GetFormat() string {
+	if x != nil {
+		return x.Format
+	}
+	return ""
+}
+
+func (x *PlanFile) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *PlanFile) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PlanFile) GetWeights() map[string]float64 {
+	if x != nil {
+		return x.Weights
+	}
+	return nil
+}
+
+func (x *PlanFile) GetPersonSections() []*PlanFile_Section {
+	if x != nil {
+		return x.PersonSections
+	}
+	return nil
+}
+
+func (x *PlanFile) GetPeople() []*PlanFile_Person {
+	if x != nil {
+		return x.People
+	}
+	return nil
+}
+
+func (x *PlanFile) GetTaskSections() []*PlanFile_Section {
+	if x != nil {
+		return x.TaskSections
+	}
+	return nil
+}
+
+func (x *PlanFile) GetTasks() []*PlanFile_Task {
+	if x != nil {
+		return x.Tasks
+	}
+	return nil
+}
+
+func (x *PlanFile) GetCombinations() []*PlanFile_Combination {
+	if x != nil {
+		return x.Combinations
+	}
+	return nil
+}
+
+func (x *PlanFile) GetFields() []*PlanFile_Field {
+	if x != nil {
+		return x.Fields
+	}
+	return nil
+}
+
+func (x *PlanFile) GetEvents() []*PlanFile_Event {
+	if x != nil {
+		return x.Events
+	}
+	return nil
+}
+
 type GetPlanRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Org           string                 `protobuf:"bytes,1,opt,name=org,proto3" json:"org,omitempty"`
@@ -6218,7 +6649,7 @@ type GetPlanRequest struct {
 
 func (x *GetPlanRequest) Reset() {
 	*x = GetPlanRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[107]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6230,7 +6661,7 @@ func (x *GetPlanRequest) String() string {
 func (*GetPlanRequest) ProtoMessage() {}
 
 func (x *GetPlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[107]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6243,7 +6674,7 @@ func (x *GetPlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPlanRequest.ProtoReflect.Descriptor instead.
 func (*GetPlanRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{107}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *GetPlanRequest) GetOrg() string {
@@ -6269,7 +6700,7 @@ type GetPlanResponse struct {
 
 func (x *GetPlanResponse) Reset() {
 	*x = GetPlanResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[108]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6281,7 +6712,7 @@ func (x *GetPlanResponse) String() string {
 func (*GetPlanResponse) ProtoMessage() {}
 
 func (x *GetPlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[108]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6294,7 +6725,7 @@ func (x *GetPlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPlanResponse.ProtoReflect.Descriptor instead.
 func (*GetPlanResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{108}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *GetPlanResponse) GetPlan() *Plan {
@@ -6315,7 +6746,7 @@ type RenamePlanRequest struct {
 
 func (x *RenamePlanRequest) Reset() {
 	*x = RenamePlanRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[109]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6327,7 +6758,7 @@ func (x *RenamePlanRequest) String() string {
 func (*RenamePlanRequest) ProtoMessage() {}
 
 func (x *RenamePlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[109]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6340,7 +6771,7 @@ func (x *RenamePlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenamePlanRequest.ProtoReflect.Descriptor instead.
 func (*RenamePlanRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{109}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *RenamePlanRequest) GetOrg() string {
@@ -6373,7 +6804,7 @@ type RenamePlanResponse struct {
 
 func (x *RenamePlanResponse) Reset() {
 	*x = RenamePlanResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[110]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6385,7 +6816,7 @@ func (x *RenamePlanResponse) String() string {
 func (*RenamePlanResponse) ProtoMessage() {}
 
 func (x *RenamePlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[110]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6398,7 +6829,7 @@ func (x *RenamePlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenamePlanResponse.ProtoReflect.Descriptor instead.
 func (*RenamePlanResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{110}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *RenamePlanResponse) GetPlan() *Plan {
@@ -6418,7 +6849,7 @@ type DeletePlanRequest struct {
 
 func (x *DeletePlanRequest) Reset() {
 	*x = DeletePlanRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[111]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6430,7 +6861,7 @@ func (x *DeletePlanRequest) String() string {
 func (*DeletePlanRequest) ProtoMessage() {}
 
 func (x *DeletePlanRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[111]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6443,7 +6874,7 @@ func (x *DeletePlanRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePlanRequest.ProtoReflect.Descriptor instead.
 func (*DeletePlanRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{111}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *DeletePlanRequest) GetOrg() string {
@@ -6468,7 +6899,7 @@ type DeletePlanResponse struct {
 
 func (x *DeletePlanResponse) Reset() {
 	*x = DeletePlanResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[112]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6480,7 +6911,7 @@ func (x *DeletePlanResponse) String() string {
 func (*DeletePlanResponse) ProtoMessage() {}
 
 func (x *DeletePlanResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[112]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6493,7 +6924,7 @@ func (x *DeletePlanResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePlanResponse.ProtoReflect.Descriptor instead.
 func (*DeletePlanResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{112}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{119}
 }
 
 type ListEventsRequest struct {
@@ -6506,7 +6937,7 @@ type ListEventsRequest struct {
 
 func (x *ListEventsRequest) Reset() {
 	*x = ListEventsRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[113]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6518,7 +6949,7 @@ func (x *ListEventsRequest) String() string {
 func (*ListEventsRequest) ProtoMessage() {}
 
 func (x *ListEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[113]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6531,7 +6962,7 @@ func (x *ListEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListEventsRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *ListEventsRequest) GetOrg() string {
@@ -6557,7 +6988,7 @@ type ListEventsResponse struct {
 
 func (x *ListEventsResponse) Reset() {
 	*x = ListEventsResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[114]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6569,7 +7000,7 @@ func (x *ListEventsResponse) String() string {
 func (*ListEventsResponse) ProtoMessage() {}
 
 func (x *ListEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[114]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6582,7 +7013,7 @@ func (x *ListEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListEventsResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{114}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *ListEventsResponse) GetEvents() []*Event {
@@ -6611,7 +7042,7 @@ type AddEventsRequest struct {
 
 func (x *AddEventsRequest) Reset() {
 	*x = AddEventsRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[115]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6623,7 +7054,7 @@ func (x *AddEventsRequest) String() string {
 func (*AddEventsRequest) ProtoMessage() {}
 
 func (x *AddEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[115]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6636,7 +7067,7 @@ func (x *AddEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddEventsRequest.ProtoReflect.Descriptor instead.
 func (*AddEventsRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{115}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *AddEventsRequest) GetOrg() string {
@@ -6697,7 +7128,7 @@ type AddEventsResponse struct {
 
 func (x *AddEventsResponse) Reset() {
 	*x = AddEventsResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[116]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6709,7 +7140,7 @@ func (x *AddEventsResponse) String() string {
 func (*AddEventsResponse) ProtoMessage() {}
 
 func (x *AddEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[116]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6722,7 +7153,7 @@ func (x *AddEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddEventsResponse.ProtoReflect.Descriptor instead.
 func (*AddEventsResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{116}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *AddEventsResponse) GetEvents() []*Event {
@@ -6760,7 +7191,7 @@ type CopyEventRequest struct {
 
 func (x *CopyEventRequest) Reset() {
 	*x = CopyEventRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[117]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6772,7 +7203,7 @@ func (x *CopyEventRequest) String() string {
 func (*CopyEventRequest) ProtoMessage() {}
 
 func (x *CopyEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[117]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6785,7 +7216,7 @@ func (x *CopyEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CopyEventRequest.ProtoReflect.Descriptor instead.
 func (*CopyEventRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{117}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *CopyEventRequest) GetOrg() string {
@@ -6881,7 +7312,7 @@ type CopyEventResponse struct {
 
 func (x *CopyEventResponse) Reset() {
 	*x = CopyEventResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[118]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6893,7 +7324,7 @@ func (x *CopyEventResponse) String() string {
 func (*CopyEventResponse) ProtoMessage() {}
 
 func (x *CopyEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[118]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6906,7 +7337,7 @@ func (x *CopyEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CopyEventResponse.ProtoReflect.Descriptor instead.
 func (*CopyEventResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{118}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *CopyEventResponse) GetEvents() []*Event {
@@ -6929,7 +7360,7 @@ type UpdateEventRequest struct {
 
 func (x *UpdateEventRequest) Reset() {
 	*x = UpdateEventRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[119]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6941,7 +7372,7 @@ func (x *UpdateEventRequest) String() string {
 func (*UpdateEventRequest) ProtoMessage() {}
 
 func (x *UpdateEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[119]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6954,7 +7385,7 @@ func (x *UpdateEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateEventRequest.ProtoReflect.Descriptor instead.
 func (*UpdateEventRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{119}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *UpdateEventRequest) GetOrg() string {
@@ -7001,7 +7432,7 @@ type UpdateEventResponse struct {
 
 func (x *UpdateEventResponse) Reset() {
 	*x = UpdateEventResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[120]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7013,7 +7444,7 @@ func (x *UpdateEventResponse) String() string {
 func (*UpdateEventResponse) ProtoMessage() {}
 
 func (x *UpdateEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[120]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7026,7 +7457,7 @@ func (x *UpdateEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateEventResponse.ProtoReflect.Descriptor instead.
 func (*UpdateEventResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{120}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *UpdateEventResponse) GetEvent() *Event {
@@ -7047,7 +7478,7 @@ type DeleteEventRequest struct {
 
 func (x *DeleteEventRequest) Reset() {
 	*x = DeleteEventRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[121]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7059,7 +7490,7 @@ func (x *DeleteEventRequest) String() string {
 func (*DeleteEventRequest) ProtoMessage() {}
 
 func (x *DeleteEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[121]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7072,7 +7503,7 @@ func (x *DeleteEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteEventRequest.ProtoReflect.Descriptor instead.
 func (*DeleteEventRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{121}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *DeleteEventRequest) GetOrg() string {
@@ -7104,7 +7535,7 @@ type DeleteEventResponse struct {
 
 func (x *DeleteEventResponse) Reset() {
 	*x = DeleteEventResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[122]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7116,7 +7547,7 @@ func (x *DeleteEventResponse) String() string {
 func (*DeleteEventResponse) ProtoMessage() {}
 
 func (x *DeleteEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[122]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7129,7 +7560,7 @@ func (x *DeleteEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteEventResponse.ProtoReflect.Descriptor instead.
 func (*DeleteEventResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{122}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{129}
 }
 
 type ListPlacesRequest struct {
@@ -7142,7 +7573,7 @@ type ListPlacesRequest struct {
 
 func (x *ListPlacesRequest) Reset() {
 	*x = ListPlacesRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[123]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7154,7 +7585,7 @@ func (x *ListPlacesRequest) String() string {
 func (*ListPlacesRequest) ProtoMessage() {}
 
 func (x *ListPlacesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[123]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7167,7 +7598,7 @@ func (x *ListPlacesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlacesRequest.ProtoReflect.Descriptor instead.
 func (*ListPlacesRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{123}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *ListPlacesRequest) GetOrg() string {
@@ -7193,7 +7624,7 @@ type ListPlacesResponse struct {
 
 func (x *ListPlacesResponse) Reset() {
 	*x = ListPlacesResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[124]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7205,7 +7636,7 @@ func (x *ListPlacesResponse) String() string {
 func (*ListPlacesResponse) ProtoMessage() {}
 
 func (x *ListPlacesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[124]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7218,7 +7649,7 @@ func (x *ListPlacesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPlacesResponse.ProtoReflect.Descriptor instead.
 func (*ListPlacesResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{124}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *ListPlacesResponse) GetPlaces() []*EventPlaces {
@@ -7242,7 +7673,7 @@ type SetPlacesRequest struct {
 
 func (x *SetPlacesRequest) Reset() {
 	*x = SetPlacesRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[125]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7254,7 +7685,7 @@ func (x *SetPlacesRequest) String() string {
 func (*SetPlacesRequest) ProtoMessage() {}
 
 func (x *SetPlacesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[125]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7267,7 +7698,7 @@ func (x *SetPlacesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPlacesRequest.ProtoReflect.Descriptor instead.
 func (*SetPlacesRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{125}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *SetPlacesRequest) GetOrg() string {
@@ -7313,7 +7744,7 @@ type SetPlacesResponse struct {
 
 func (x *SetPlacesResponse) Reset() {
 	*x = SetPlacesResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[126]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7325,7 +7756,7 @@ func (x *SetPlacesResponse) String() string {
 func (*SetPlacesResponse) ProtoMessage() {}
 
 func (x *SetPlacesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[126]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7338,7 +7769,7 @@ func (x *SetPlacesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPlacesResponse.ProtoReflect.Descriptor instead.
 func (*SetPlacesResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{126}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{133}
 }
 
 type ResetPlacesRequest struct {
@@ -7353,7 +7784,7 @@ type ResetPlacesRequest struct {
 
 func (x *ResetPlacesRequest) Reset() {
 	*x = ResetPlacesRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[127]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7365,7 +7796,7 @@ func (x *ResetPlacesRequest) String() string {
 func (*ResetPlacesRequest) ProtoMessage() {}
 
 func (x *ResetPlacesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[127]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7378,7 +7809,7 @@ func (x *ResetPlacesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetPlacesRequest.ProtoReflect.Descriptor instead.
 func (*ResetPlacesRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{127}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *ResetPlacesRequest) GetOrg() string {
@@ -7417,7 +7848,7 @@ type ResetPlacesResponse struct {
 
 func (x *ResetPlacesResponse) Reset() {
 	*x = ResetPlacesResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[128]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7429,7 +7860,7 @@ func (x *ResetPlacesResponse) String() string {
 func (*ResetPlacesResponse) ProtoMessage() {}
 
 func (x *ResetPlacesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[128]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7442,7 +7873,7 @@ func (x *ResetPlacesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetPlacesResponse.ProtoReflect.Descriptor instead.
 func (*ResetPlacesResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{128}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{135}
 }
 
 type SetPlacesManyRequest struct {
@@ -7456,7 +7887,7 @@ type SetPlacesManyRequest struct {
 
 func (x *SetPlacesManyRequest) Reset() {
 	*x = SetPlacesManyRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[129]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7468,7 +7899,7 @@ func (x *SetPlacesManyRequest) String() string {
 func (*SetPlacesManyRequest) ProtoMessage() {}
 
 func (x *SetPlacesManyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[129]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7481,7 +7912,7 @@ func (x *SetPlacesManyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPlacesManyRequest.ProtoReflect.Descriptor instead.
 func (*SetPlacesManyRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{129}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *SetPlacesManyRequest) GetOrg() string {
@@ -7513,7 +7944,7 @@ type SetPlacesManyResponse struct {
 
 func (x *SetPlacesManyResponse) Reset() {
 	*x = SetPlacesManyResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[130]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7525,7 +7956,7 @@ func (x *SetPlacesManyResponse) String() string {
 func (*SetPlacesManyResponse) ProtoMessage() {}
 
 func (x *SetPlacesManyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[130]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7538,7 +7969,7 @@ func (x *SetPlacesManyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPlacesManyResponse.ProtoReflect.Descriptor instead.
 func (*SetPlacesManyResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{130}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{137}
 }
 
 type ListFieldsRequest struct {
@@ -7551,7 +7982,7 @@ type ListFieldsRequest struct {
 
 func (x *ListFieldsRequest) Reset() {
 	*x = ListFieldsRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[131]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7563,7 +7994,7 @@ func (x *ListFieldsRequest) String() string {
 func (*ListFieldsRequest) ProtoMessage() {}
 
 func (x *ListFieldsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[131]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7576,7 +8007,7 @@ func (x *ListFieldsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFieldsRequest.ProtoReflect.Descriptor instead.
 func (*ListFieldsRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{131}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *ListFieldsRequest) GetOrg() string {
@@ -7603,7 +8034,7 @@ type ListFieldsResponse struct {
 
 func (x *ListFieldsResponse) Reset() {
 	*x = ListFieldsResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[132]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7615,7 +8046,7 @@ func (x *ListFieldsResponse) String() string {
 func (*ListFieldsResponse) ProtoMessage() {}
 
 func (x *ListFieldsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[132]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7628,7 +8059,7 @@ func (x *ListFieldsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListFieldsResponse.ProtoReflect.Descriptor instead.
 func (*ListFieldsResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{132}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *ListFieldsResponse) GetFields() []*PlanField {
@@ -7656,7 +8087,7 @@ type AddFieldRequest struct {
 
 func (x *AddFieldRequest) Reset() {
 	*x = AddFieldRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[133]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7668,7 +8099,7 @@ func (x *AddFieldRequest) String() string {
 func (*AddFieldRequest) ProtoMessage() {}
 
 func (x *AddFieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[133]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7681,7 +8112,7 @@ func (x *AddFieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddFieldRequest.ProtoReflect.Descriptor instead.
 func (*AddFieldRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{133}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *AddFieldRequest) GetOrg() string {
@@ -7714,7 +8145,7 @@ type AddFieldResponse struct {
 
 func (x *AddFieldResponse) Reset() {
 	*x = AddFieldResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[134]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7726,7 +8157,7 @@ func (x *AddFieldResponse) String() string {
 func (*AddFieldResponse) ProtoMessage() {}
 
 func (x *AddFieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[134]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7739,7 +8170,7 @@ func (x *AddFieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddFieldResponse.ProtoReflect.Descriptor instead.
 func (*AddFieldResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{134}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *AddFieldResponse) GetField() *PlanField {
@@ -7761,7 +8192,7 @@ type RenameFieldRequest struct {
 
 func (x *RenameFieldRequest) Reset() {
 	*x = RenameFieldRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[135]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7773,7 +8204,7 @@ func (x *RenameFieldRequest) String() string {
 func (*RenameFieldRequest) ProtoMessage() {}
 
 func (x *RenameFieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[135]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7786,7 +8217,7 @@ func (x *RenameFieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenameFieldRequest.ProtoReflect.Descriptor instead.
 func (*RenameFieldRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{135}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *RenameFieldRequest) GetOrg() string {
@@ -7826,7 +8257,7 @@ type RenameFieldResponse struct {
 
 func (x *RenameFieldResponse) Reset() {
 	*x = RenameFieldResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[136]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7838,7 +8269,7 @@ func (x *RenameFieldResponse) String() string {
 func (*RenameFieldResponse) ProtoMessage() {}
 
 func (x *RenameFieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[136]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7851,7 +8282,7 @@ func (x *RenameFieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenameFieldResponse.ProtoReflect.Descriptor instead.
 func (*RenameFieldResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{136}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *RenameFieldResponse) GetField() *PlanField {
@@ -7874,7 +8305,7 @@ type MoveFieldRequest struct {
 
 func (x *MoveFieldRequest) Reset() {
 	*x = MoveFieldRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[137]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7886,7 +8317,7 @@ func (x *MoveFieldRequest) String() string {
 func (*MoveFieldRequest) ProtoMessage() {}
 
 func (x *MoveFieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[137]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7899,7 +8330,7 @@ func (x *MoveFieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoveFieldRequest.ProtoReflect.Descriptor instead.
 func (*MoveFieldRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{137}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *MoveFieldRequest) GetOrg() string {
@@ -7938,7 +8369,7 @@ type MoveFieldResponse struct {
 
 func (x *MoveFieldResponse) Reset() {
 	*x = MoveFieldResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[138]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7950,7 +8381,7 @@ func (x *MoveFieldResponse) String() string {
 func (*MoveFieldResponse) ProtoMessage() {}
 
 func (x *MoveFieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[138]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7963,7 +8394,7 @@ func (x *MoveFieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoveFieldResponse.ProtoReflect.Descriptor instead.
 func (*MoveFieldResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{138}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{145}
 }
 
 type FreezeFieldRequest struct {
@@ -7979,7 +8410,7 @@ type FreezeFieldRequest struct {
 
 func (x *FreezeFieldRequest) Reset() {
 	*x = FreezeFieldRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[139]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7991,7 +8422,7 @@ func (x *FreezeFieldRequest) String() string {
 func (*FreezeFieldRequest) ProtoMessage() {}
 
 func (x *FreezeFieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[139]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8004,7 +8435,7 @@ func (x *FreezeFieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FreezeFieldRequest.ProtoReflect.Descriptor instead.
 func (*FreezeFieldRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{139}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *FreezeFieldRequest) GetOrg() string {
@@ -8043,7 +8474,7 @@ type FreezeFieldResponse struct {
 
 func (x *FreezeFieldResponse) Reset() {
 	*x = FreezeFieldResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[140]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8055,7 +8486,7 @@ func (x *FreezeFieldResponse) String() string {
 func (*FreezeFieldResponse) ProtoMessage() {}
 
 func (x *FreezeFieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[140]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8068,7 +8499,7 @@ func (x *FreezeFieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FreezeFieldResponse.ProtoReflect.Descriptor instead.
 func (*FreezeFieldResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{140}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{147}
 }
 
 type DeleteFieldRequest struct {
@@ -8082,7 +8513,7 @@ type DeleteFieldRequest struct {
 
 func (x *DeleteFieldRequest) Reset() {
 	*x = DeleteFieldRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[141]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8094,7 +8525,7 @@ func (x *DeleteFieldRequest) String() string {
 func (*DeleteFieldRequest) ProtoMessage() {}
 
 func (x *DeleteFieldRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[141]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8107,7 +8538,7 @@ func (x *DeleteFieldRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteFieldRequest.ProtoReflect.Descriptor instead.
 func (*DeleteFieldRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{141}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *DeleteFieldRequest) GetOrg() string {
@@ -8139,7 +8570,7 @@ type DeleteFieldResponse struct {
 
 func (x *DeleteFieldResponse) Reset() {
 	*x = DeleteFieldResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[142]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8151,7 +8582,7 @@ func (x *DeleteFieldResponse) String() string {
 func (*DeleteFieldResponse) ProtoMessage() {}
 
 func (x *DeleteFieldResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[142]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8164,7 +8595,7 @@ func (x *DeleteFieldResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteFieldResponse.ProtoReflect.Descriptor instead.
 func (*DeleteFieldResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{142}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{149}
 }
 
 type SetFieldValueRequest struct {
@@ -8181,7 +8612,7 @@ type SetFieldValueRequest struct {
 
 func (x *SetFieldValueRequest) Reset() {
 	*x = SetFieldValueRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[143]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8193,7 +8624,7 @@ func (x *SetFieldValueRequest) String() string {
 func (*SetFieldValueRequest) ProtoMessage() {}
 
 func (x *SetFieldValueRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[143]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8206,7 +8637,7 @@ func (x *SetFieldValueRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFieldValueRequest.ProtoReflect.Descriptor instead.
 func (*SetFieldValueRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{143}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *SetFieldValueRequest) GetOrg() string {
@@ -8252,7 +8683,7 @@ type SetFieldValueResponse struct {
 
 func (x *SetFieldValueResponse) Reset() {
 	*x = SetFieldValueResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[144]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8264,7 +8695,7 @@ func (x *SetFieldValueResponse) String() string {
 func (*SetFieldValueResponse) ProtoMessage() {}
 
 func (x *SetFieldValueResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[144]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8277,7 +8708,7 @@ func (x *SetFieldValueResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFieldValueResponse.ProtoReflect.Descriptor instead.
 func (*SetFieldValueResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{144}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{151}
 }
 
 type ListAnswersRequest struct {
@@ -8290,7 +8721,7 @@ type ListAnswersRequest struct {
 
 func (x *ListAnswersRequest) Reset() {
 	*x = ListAnswersRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[145]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8302,7 +8733,7 @@ func (x *ListAnswersRequest) String() string {
 func (*ListAnswersRequest) ProtoMessage() {}
 
 func (x *ListAnswersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[145]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8315,7 +8746,7 @@ func (x *ListAnswersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnswersRequest.ProtoReflect.Descriptor instead.
 func (*ListAnswersRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{145}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *ListAnswersRequest) GetOrg() string {
@@ -8343,7 +8774,7 @@ type ListAnswersResponse struct {
 
 func (x *ListAnswersResponse) Reset() {
 	*x = ListAnswersResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[146]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8355,7 +8786,7 @@ func (x *ListAnswersResponse) String() string {
 func (*ListAnswersResponse) ProtoMessage() {}
 
 func (x *ListAnswersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[146]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8368,7 +8799,7 @@ func (x *ListAnswersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAnswersResponse.ProtoReflect.Descriptor instead.
 func (*ListAnswersResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{146}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *ListAnswersResponse) GetEvents() []*EventAnswer {
@@ -8405,7 +8836,7 @@ type SetAvailabilityRequest struct {
 
 func (x *SetAvailabilityRequest) Reset() {
 	*x = SetAvailabilityRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[147]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8417,7 +8848,7 @@ func (x *SetAvailabilityRequest) String() string {
 func (*SetAvailabilityRequest) ProtoMessage() {}
 
 func (x *SetAvailabilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[147]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8430,7 +8861,7 @@ func (x *SetAvailabilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAvailabilityRequest.ProtoReflect.Descriptor instead.
 func (*SetAvailabilityRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{147}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *SetAvailabilityRequest) GetOrg() string {
@@ -8469,7 +8900,7 @@ type SetAvailabilityResponse struct {
 
 func (x *SetAvailabilityResponse) Reset() {
 	*x = SetAvailabilityResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[148]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8481,7 +8912,7 @@ func (x *SetAvailabilityResponse) String() string {
 func (*SetAvailabilityResponse) ProtoMessage() {}
 
 func (x *SetAvailabilityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[148]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8494,7 +8925,7 @@ func (x *SetAvailabilityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAvailabilityResponse.ProtoReflect.Descriptor instead.
 func (*SetAvailabilityResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{148}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{155}
 }
 
 type SetPersonTaskRequest struct {
@@ -8511,7 +8942,7 @@ type SetPersonTaskRequest struct {
 
 func (x *SetPersonTaskRequest) Reset() {
 	*x = SetPersonTaskRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[149]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8523,7 +8954,7 @@ func (x *SetPersonTaskRequest) String() string {
 func (*SetPersonTaskRequest) ProtoMessage() {}
 
 func (x *SetPersonTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[149]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8536,7 +8967,7 @@ func (x *SetPersonTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPersonTaskRequest.ProtoReflect.Descriptor instead.
 func (*SetPersonTaskRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{149}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *SetPersonTaskRequest) GetOrg() string {
@@ -8582,7 +9013,7 @@ type SetPersonTaskResponse struct {
 
 func (x *SetPersonTaskResponse) Reset() {
 	*x = SetPersonTaskResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[150]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8594,7 +9025,7 @@ func (x *SetPersonTaskResponse) String() string {
 func (*SetPersonTaskResponse) ProtoMessage() {}
 
 func (x *SetPersonTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[150]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8607,7 +9038,7 @@ func (x *SetPersonTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPersonTaskResponse.ProtoReflect.Descriptor instead.
 func (*SetPersonTaskResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{150}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{157}
 }
 
 type RemovePersonTaskRequest struct {
@@ -8622,7 +9053,7 @@ type RemovePersonTaskRequest struct {
 
 func (x *RemovePersonTaskRequest) Reset() {
 	*x = RemovePersonTaskRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[151]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8634,7 +9065,7 @@ func (x *RemovePersonTaskRequest) String() string {
 func (*RemovePersonTaskRequest) ProtoMessage() {}
 
 func (x *RemovePersonTaskRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[151]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8647,7 +9078,7 @@ func (x *RemovePersonTaskRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemovePersonTaskRequest.ProtoReflect.Descriptor instead.
 func (*RemovePersonTaskRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{151}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *RemovePersonTaskRequest) GetOrg() string {
@@ -8686,7 +9117,7 @@ type RemovePersonTaskResponse struct {
 
 func (x *RemovePersonTaskResponse) Reset() {
 	*x = RemovePersonTaskResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[152]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8698,7 +9129,7 @@ func (x *RemovePersonTaskResponse) String() string {
 func (*RemovePersonTaskResponse) ProtoMessage() {}
 
 func (x *RemovePersonTaskResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[152]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8711,7 +9142,7 @@ func (x *RemovePersonTaskResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemovePersonTaskResponse.ProtoReflect.Descriptor instead.
 func (*RemovePersonTaskResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{152}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{159}
 }
 
 type SetNoteRequest struct {
@@ -8728,7 +9159,7 @@ type SetNoteRequest struct {
 
 func (x *SetNoteRequest) Reset() {
 	*x = SetNoteRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[153]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8740,7 +9171,7 @@ func (x *SetNoteRequest) String() string {
 func (*SetNoteRequest) ProtoMessage() {}
 
 func (x *SetNoteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[153]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8753,7 +9184,7 @@ func (x *SetNoteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetNoteRequest.ProtoReflect.Descriptor instead.
 func (*SetNoteRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{153}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *SetNoteRequest) GetOrg() string {
@@ -8799,7 +9230,7 @@ type SetNoteResponse struct {
 
 func (x *SetNoteResponse) Reset() {
 	*x = SetNoteResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[154]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8811,7 +9242,7 @@ func (x *SetNoteResponse) String() string {
 func (*SetNoteResponse) ProtoMessage() {}
 
 func (x *SetNoteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[154]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8824,7 +9255,7 @@ func (x *SetNoteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetNoteResponse.ProtoReflect.Descriptor instead.
 func (*SetNoteResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{154}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{161}
 }
 
 type SetAnswersRequest struct {
@@ -8838,7 +9269,7 @@ type SetAnswersRequest struct {
 
 func (x *SetAnswersRequest) Reset() {
 	*x = SetAnswersRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[155]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8850,7 +9281,7 @@ func (x *SetAnswersRequest) String() string {
 func (*SetAnswersRequest) ProtoMessage() {}
 
 func (x *SetAnswersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[155]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8863,7 +9294,7 @@ func (x *SetAnswersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAnswersRequest.ProtoReflect.Descriptor instead.
 func (*SetAnswersRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{155}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *SetAnswersRequest) GetOrg() string {
@@ -8895,7 +9326,7 @@ type SetAnswersResponse struct {
 
 func (x *SetAnswersResponse) Reset() {
 	*x = SetAnswersResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[156]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8907,7 +9338,7 @@ func (x *SetAnswersResponse) String() string {
 func (*SetAnswersResponse) ProtoMessage() {}
 
 func (x *SetAnswersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[156]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8920,7 +9351,7 @@ func (x *SetAnswersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAnswersResponse.ProtoReflect.Descriptor instead.
 func (*SetAnswersResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{156}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{163}
 }
 
 type ListCellsRequest struct {
@@ -8933,7 +9364,7 @@ type ListCellsRequest struct {
 
 func (x *ListCellsRequest) Reset() {
 	*x = ListCellsRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[157]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8945,7 +9376,7 @@ func (x *ListCellsRequest) String() string {
 func (*ListCellsRequest) ProtoMessage() {}
 
 func (x *ListCellsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[157]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8958,7 +9389,7 @@ func (x *ListCellsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCellsRequest.ProtoReflect.Descriptor instead.
 func (*ListCellsRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{157}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *ListCellsRequest) GetOrg() string {
@@ -8984,7 +9415,7 @@ type ListCellsResponse struct {
 
 func (x *ListCellsResponse) Reset() {
 	*x = ListCellsResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[158]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8996,7 +9427,7 @@ func (x *ListCellsResponse) String() string {
 func (*ListCellsResponse) ProtoMessage() {}
 
 func (x *ListCellsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[158]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9009,7 +9440,7 @@ func (x *ListCellsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListCellsResponse.ProtoReflect.Descriptor instead.
 func (*ListCellsResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{158}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *ListCellsResponse) GetCells() []*ManualCell {
@@ -9038,7 +9469,7 @@ type AddCellRequest struct {
 
 func (x *AddCellRequest) Reset() {
 	*x = AddCellRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[159]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9050,7 +9481,7 @@ func (x *AddCellRequest) String() string {
 func (*AddCellRequest) ProtoMessage() {}
 
 func (x *AddCellRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[159]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9063,7 +9494,7 @@ func (x *AddCellRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddCellRequest.ProtoReflect.Descriptor instead.
 func (*AddCellRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{159}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *AddCellRequest) GetOrg() string {
@@ -9131,7 +9562,7 @@ type AddCellResponse struct {
 
 func (x *AddCellResponse) Reset() {
 	*x = AddCellResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[160]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9143,7 +9574,7 @@ func (x *AddCellResponse) String() string {
 func (*AddCellResponse) ProtoMessage() {}
 
 func (x *AddCellResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[160]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9156,7 +9587,7 @@ func (x *AddCellResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddCellResponse.ProtoReflect.Descriptor instead.
 func (*AddCellResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{160}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *AddCellResponse) GetCell() *ManualCell {
@@ -9177,7 +9608,7 @@ type DeleteCellRequest struct {
 
 func (x *DeleteCellRequest) Reset() {
 	*x = DeleteCellRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[161]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9189,7 +9620,7 @@ func (x *DeleteCellRequest) String() string {
 func (*DeleteCellRequest) ProtoMessage() {}
 
 func (x *DeleteCellRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[161]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9202,7 +9633,7 @@ func (x *DeleteCellRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteCellRequest.ProtoReflect.Descriptor instead.
 func (*DeleteCellRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{161}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *DeleteCellRequest) GetOrg() string {
@@ -9234,7 +9665,7 @@ type DeleteCellResponse struct {
 
 func (x *DeleteCellResponse) Reset() {
 	*x = DeleteCellResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[162]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9246,7 +9677,7 @@ func (x *DeleteCellResponse) String() string {
 func (*DeleteCellResponse) ProtoMessage() {}
 
 func (x *DeleteCellResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[162]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9259,7 +9690,7 @@ func (x *DeleteCellResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteCellResponse.ProtoReflect.Descriptor instead.
 func (*DeleteCellResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{162}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{169}
 }
 
 type ListPoolsRequest struct {
@@ -9272,7 +9703,7 @@ type ListPoolsRequest struct {
 
 func (x *ListPoolsRequest) Reset() {
 	*x = ListPoolsRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[163]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9284,7 +9715,7 @@ func (x *ListPoolsRequest) String() string {
 func (*ListPoolsRequest) ProtoMessage() {}
 
 func (x *ListPoolsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[163]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9297,7 +9728,7 @@ func (x *ListPoolsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPoolsRequest.ProtoReflect.Descriptor instead.
 func (*ListPoolsRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{163}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *ListPoolsRequest) GetOrg() string {
@@ -9323,7 +9754,7 @@ type ListPoolsResponse struct {
 
 func (x *ListPoolsResponse) Reset() {
 	*x = ListPoolsResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[164]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9335,7 +9766,7 @@ func (x *ListPoolsResponse) String() string {
 func (*ListPoolsResponse) ProtoMessage() {}
 
 func (x *ListPoolsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[164]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9348,7 +9779,7 @@ func (x *ListPoolsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPoolsResponse.ProtoReflect.Descriptor instead.
 func (*ListPoolsResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{164}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *ListPoolsResponse) GetPools() []*Pool {
@@ -9372,7 +9803,7 @@ type SetPoolRequest struct {
 
 func (x *SetPoolRequest) Reset() {
 	*x = SetPoolRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[165]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9384,7 +9815,7 @@ func (x *SetPoolRequest) String() string {
 func (*SetPoolRequest) ProtoMessage() {}
 
 func (x *SetPoolRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[165]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9397,7 +9828,7 @@ func (x *SetPoolRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPoolRequest.ProtoReflect.Descriptor instead.
 func (*SetPoolRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{165}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *SetPoolRequest) GetOrg() string {
@@ -9443,7 +9874,7 @@ type SetPoolResponse struct {
 
 func (x *SetPoolResponse) Reset() {
 	*x = SetPoolResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[166]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9455,7 +9886,7 @@ func (x *SetPoolResponse) String() string {
 func (*SetPoolResponse) ProtoMessage() {}
 
 func (x *SetPoolResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[166]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9468,7 +9899,7 @@ func (x *SetPoolResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPoolResponse.ProtoReflect.Descriptor instead.
 func (*SetPoolResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{166}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{173}
 }
 
 type SetLocksRequest struct {
@@ -9484,7 +9915,7 @@ type SetLocksRequest struct {
 
 func (x *SetLocksRequest) Reset() {
 	*x = SetLocksRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[167]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9496,7 +9927,7 @@ func (x *SetLocksRequest) String() string {
 func (*SetLocksRequest) ProtoMessage() {}
 
 func (x *SetLocksRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[167]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9509,7 +9940,7 @@ func (x *SetLocksRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetLocksRequest.ProtoReflect.Descriptor instead.
 func (*SetLocksRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{167}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *SetLocksRequest) GetOrg() string {
@@ -9548,7 +9979,7 @@ type SetLocksResponse struct {
 
 func (x *SetLocksResponse) Reset() {
 	*x = SetLocksResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[168]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9560,7 +9991,7 @@ func (x *SetLocksResponse) String() string {
 func (*SetLocksResponse) ProtoMessage() {}
 
 func (x *SetLocksResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[168]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9573,7 +10004,7 @@ func (x *SetLocksResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetLocksResponse.ProtoReflect.Descriptor instead.
 func (*SetLocksResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{168}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{175}
 }
 
 type SetDraftAsideRequest struct {
@@ -9586,7 +10017,7 @@ type SetDraftAsideRequest struct {
 
 func (x *SetDraftAsideRequest) Reset() {
 	*x = SetDraftAsideRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[169]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9598,7 +10029,7 @@ func (x *SetDraftAsideRequest) String() string {
 func (*SetDraftAsideRequest) ProtoMessage() {}
 
 func (x *SetDraftAsideRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[169]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9611,7 +10042,7 @@ func (x *SetDraftAsideRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDraftAsideRequest.ProtoReflect.Descriptor instead.
 func (*SetDraftAsideRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{169}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *SetDraftAsideRequest) GetOrg() string {
@@ -9636,7 +10067,7 @@ type SetDraftAsideResponse struct {
 
 func (x *SetDraftAsideResponse) Reset() {
 	*x = SetDraftAsideResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[170]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9648,7 +10079,7 @@ func (x *SetDraftAsideResponse) String() string {
 func (*SetDraftAsideResponse) ProtoMessage() {}
 
 func (x *SetDraftAsideResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[170]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9661,7 +10092,7 @@ func (x *SetDraftAsideResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDraftAsideResponse.ProtoReflect.Descriptor instead.
 func (*SetDraftAsideResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{170}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{177}
 }
 
 type ClearDraftAsideRequest struct {
@@ -9674,7 +10105,7 @@ type ClearDraftAsideRequest struct {
 
 func (x *ClearDraftAsideRequest) Reset() {
 	*x = ClearDraftAsideRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[171]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9686,7 +10117,7 @@ func (x *ClearDraftAsideRequest) String() string {
 func (*ClearDraftAsideRequest) ProtoMessage() {}
 
 func (x *ClearDraftAsideRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[171]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9699,7 +10130,7 @@ func (x *ClearDraftAsideRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearDraftAsideRequest.ProtoReflect.Descriptor instead.
 func (*ClearDraftAsideRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{171}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *ClearDraftAsideRequest) GetOrg() string {
@@ -9724,7 +10155,7 @@ type ClearDraftAsideResponse struct {
 
 func (x *ClearDraftAsideResponse) Reset() {
 	*x = ClearDraftAsideResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[172]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9736,7 +10167,7 @@ func (x *ClearDraftAsideResponse) String() string {
 func (*ClearDraftAsideResponse) ProtoMessage() {}
 
 func (x *ClearDraftAsideResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[172]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9749,7 +10180,7 @@ func (x *ClearDraftAsideResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearDraftAsideResponse.ProtoReflect.Descriptor instead.
 func (*ClearDraftAsideResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{172}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{179}
 }
 
 type GetWeightsRequest struct {
@@ -9762,7 +10193,7 @@ type GetWeightsRequest struct {
 
 func (x *GetWeightsRequest) Reset() {
 	*x = GetWeightsRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[173]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9774,7 +10205,7 @@ func (x *GetWeightsRequest) String() string {
 func (*GetWeightsRequest) ProtoMessage() {}
 
 func (x *GetWeightsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[173]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9787,7 +10218,7 @@ func (x *GetWeightsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWeightsRequest.ProtoReflect.Descriptor instead.
 func (*GetWeightsRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{173}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *GetWeightsRequest) GetOrg() string {
@@ -9815,7 +10246,7 @@ type GetWeightsResponse struct {
 
 func (x *GetWeightsResponse) Reset() {
 	*x = GetWeightsResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[174]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9827,7 +10258,7 @@ func (x *GetWeightsResponse) String() string {
 func (*GetWeightsResponse) ProtoMessage() {}
 
 func (x *GetWeightsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[174]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9840,7 +10271,7 @@ func (x *GetWeightsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWeightsResponse.ProtoReflect.Descriptor instead.
 func (*GetWeightsResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{174}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *GetWeightsResponse) GetSpecs() []*WeightSpec {
@@ -9869,7 +10300,7 @@ type SetWeightsRequest struct {
 
 func (x *SetWeightsRequest) Reset() {
 	*x = SetWeightsRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[175]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9881,7 +10312,7 @@ func (x *SetWeightsRequest) String() string {
 func (*SetWeightsRequest) ProtoMessage() {}
 
 func (x *SetWeightsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[175]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9894,7 +10325,7 @@ func (x *SetWeightsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWeightsRequest.ProtoReflect.Descriptor instead.
 func (*SetWeightsRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{175}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *SetWeightsRequest) GetOrg() string {
@@ -9928,7 +10359,7 @@ type SetWeightsResponse struct {
 
 func (x *SetWeightsResponse) Reset() {
 	*x = SetWeightsResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[176]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9940,7 +10371,7 @@ func (x *SetWeightsResponse) String() string {
 func (*SetWeightsResponse) ProtoMessage() {}
 
 func (x *SetWeightsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[176]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9953,7 +10384,7 @@ func (x *SetWeightsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetWeightsResponse.ProtoReflect.Descriptor instead.
 func (*SetWeightsResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{176}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *SetWeightsResponse) GetSpecs() []*WeightSpec {
@@ -9982,7 +10413,7 @@ type StartRunRequest struct {
 
 func (x *StartRunRequest) Reset() {
 	*x = StartRunRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[177]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9994,7 +10425,7 @@ func (x *StartRunRequest) String() string {
 func (*StartRunRequest) ProtoMessage() {}
 
 func (x *StartRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[177]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10007,7 +10438,7 @@ func (x *StartRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartRunRequest.ProtoReflect.Descriptor instead.
 func (*StartRunRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{177}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *StartRunRequest) GetOrg() string {
@@ -10041,7 +10472,7 @@ type StartRunResponse struct {
 
 func (x *StartRunResponse) Reset() {
 	*x = StartRunResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[178]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10053,7 +10484,7 @@ func (x *StartRunResponse) String() string {
 func (*StartRunResponse) ProtoMessage() {}
 
 func (x *StartRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[178]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10066,7 +10497,7 @@ func (x *StartRunResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartRunResponse.ProtoReflect.Descriptor instead.
 func (*StartRunResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{178}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *StartRunResponse) GetId() int32 {
@@ -10086,7 +10517,7 @@ type ListRunsRequest struct {
 
 func (x *ListRunsRequest) Reset() {
 	*x = ListRunsRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[179]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10098,7 +10529,7 @@ func (x *ListRunsRequest) String() string {
 func (*ListRunsRequest) ProtoMessage() {}
 
 func (x *ListRunsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[179]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10111,7 +10542,7 @@ func (x *ListRunsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunsRequest.ProtoReflect.Descriptor instead.
 func (*ListRunsRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{179}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *ListRunsRequest) GetOrg() string {
@@ -10137,7 +10568,7 @@ type ListRunsResponse struct {
 
 func (x *ListRunsResponse) Reset() {
 	*x = ListRunsResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[180]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10149,7 +10580,7 @@ func (x *ListRunsResponse) String() string {
 func (*ListRunsResponse) ProtoMessage() {}
 
 func (x *ListRunsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[180]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10162,7 +10593,7 @@ func (x *ListRunsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRunsResponse.ProtoReflect.Descriptor instead.
 func (*ListRunsResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{180}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *ListRunsResponse) GetRuns() []*Run {
@@ -10186,7 +10617,7 @@ type GetRunRequest struct {
 
 func (x *GetRunRequest) Reset() {
 	*x = GetRunRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[181]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10198,7 +10629,7 @@ func (x *GetRunRequest) String() string {
 func (*GetRunRequest) ProtoMessage() {}
 
 func (x *GetRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[181]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10211,7 +10642,7 @@ func (x *GetRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunRequest.ProtoReflect.Descriptor instead.
 func (*GetRunRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{181}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *GetRunRequest) GetOrg() string {
@@ -10260,7 +10691,7 @@ type GetRunResponse struct {
 
 func (x *GetRunResponse) Reset() {
 	*x = GetRunResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[182]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10272,7 +10703,7 @@ func (x *GetRunResponse) String() string {
 func (*GetRunResponse) ProtoMessage() {}
 
 func (x *GetRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[182]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10285,7 +10716,7 @@ func (x *GetRunResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRunResponse.ProtoReflect.Descriptor instead.
 func (*GetRunResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{182}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *GetRunResponse) GetRun() *RunInfo {
@@ -10341,7 +10772,7 @@ type PinRunRequest struct {
 
 func (x *PinRunRequest) Reset() {
 	*x = PinRunRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[183]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10353,7 +10784,7 @@ func (x *PinRunRequest) String() string {
 func (*PinRunRequest) ProtoMessage() {}
 
 func (x *PinRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[183]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10366,7 +10797,7 @@ func (x *PinRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PinRunRequest.ProtoReflect.Descriptor instead.
 func (*PinRunRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{183}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *PinRunRequest) GetOrg() string {
@@ -10398,7 +10829,7 @@ type PinRunResponse struct {
 
 func (x *PinRunResponse) Reset() {
 	*x = PinRunResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[184]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10410,7 +10841,7 @@ func (x *PinRunResponse) String() string {
 func (*PinRunResponse) ProtoMessage() {}
 
 func (x *PinRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[184]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10423,7 +10854,7 @@ func (x *PinRunResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PinRunResponse.ProtoReflect.Descriptor instead.
 func (*PinRunResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{184}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{191}
 }
 
 type UnpinRunRequest struct {
@@ -10437,7 +10868,7 @@ type UnpinRunRequest struct {
 
 func (x *UnpinRunRequest) Reset() {
 	*x = UnpinRunRequest{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[185]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10449,7 +10880,7 @@ func (x *UnpinRunRequest) String() string {
 func (*UnpinRunRequest) ProtoMessage() {}
 
 func (x *UnpinRunRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[185]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10462,7 +10893,7 @@ func (x *UnpinRunRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnpinRunRequest.ProtoReflect.Descriptor instead.
 func (*UnpinRunRequest) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{185}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *UnpinRunRequest) GetOrg() string {
@@ -10494,7 +10925,7 @@ type UnpinRunResponse struct {
 
 func (x *UnpinRunResponse) Reset() {
 	*x = UnpinRunResponse{}
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[186]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10506,7 +10937,7 @@ func (x *UnpinRunResponse) String() string {
 func (*UnpinRunResponse) ProtoMessage() {}
 
 func (x *UnpinRunResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[186]
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10519,7 +10950,785 @@ func (x *UnpinRunResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UnpinRunResponse.ProtoReflect.Descriptor instead.
 func (*UnpinRunResponse) Descriptor() ([]byte, []int) {
-	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{186}
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{193}
+}
+
+type PlanFile_Section struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Section) Reset() {
+	*x = PlanFile_Section{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[195]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Section) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Section) ProtoMessage() {}
+
+func (x *PlanFile_Section) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[195]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Section.ProtoReflect.Descriptor instead.
+func (*PlanFile_Section) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 1}
+}
+
+func (x *PlanFile_Section) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *PlanFile_Section) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+type PlanFile_Person struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// the planner may pick them; left out = true
+	Proposable *bool `protobuf:"varint,3,opt,name=proposable,proto3,oneof" json:"proposable,omitempty"`
+	// 0 = none
+	Section int32 `protobuf:"varint,4,opt,name=section,proto3" json:"section,omitempty"`
+	// the tasks they take: good | poor
+	Tasks         []*PlanFile_Level `protobuf:"bytes,5,rep,name=tasks,proto3" json:"tasks,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Person) Reset() {
+	*x = PlanFile_Person{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[196]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Person) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Person) ProtoMessage() {}
+
+func (x *PlanFile_Person) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[196]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Person.ProtoReflect.Descriptor instead.
+func (*PlanFile_Person) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 2}
+}
+
+func (x *PlanFile_Person) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *PlanFile_Person) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PlanFile_Person) GetProposable() bool {
+	if x != nil && x.Proposable != nil {
+		return *x.Proposable
+	}
+	return false
+}
+
+func (x *PlanFile_Person) GetSection() int32 {
+	if x != nil {
+		return x.Section
+	}
+	return 0
+}
+
+func (x *PlanFile_Person) GetTasks() []*PlanFile_Level {
+	if x != nil {
+		return x.Tasks
+	}
+	return nil
+}
+
+type PlanFile_Level struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Task          int32                  `protobuf:"varint,1,opt,name=task,proto3" json:"task,omitempty"`
+	Level         string                 `protobuf:"bytes,2,opt,name=level,proto3" json:"level,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Level) Reset() {
+	*x = PlanFile_Level{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[197]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Level) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Level) ProtoMessage() {}
+
+func (x *PlanFile_Level) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[197]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Level.ProtoReflect.Descriptor instead.
+func (*PlanFile_Level) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 3}
+}
+
+func (x *PlanFile_Level) GetTask() int32 {
+	if x != nil {
+		return x.Task
+	}
+	return 0
+}
+
+func (x *PlanFile_Level) GetLevel() string {
+	if x != nil {
+		return x.Level
+	}
+	return ""
+}
+
+type PlanFile_Task struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// the planner fills it (⚡); left out = true
+	Planned *bool `protobuf:"varint,3,opt,name=planned,proto3,oneof" json:"planned,omitempty"`
+	// 0 = none
+	Section       int32 `protobuf:"varint,4,opt,name=section,proto3" json:"section,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Task) Reset() {
+	*x = PlanFile_Task{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[198]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Task) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Task) ProtoMessage() {}
+
+func (x *PlanFile_Task) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[198]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Task.ProtoReflect.Descriptor instead.
+func (*PlanFile_Task) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 4}
+}
+
+func (x *PlanFile_Task) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *PlanFile_Task) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PlanFile_Task) GetPlanned() bool {
+	if x != nil && x.Planned != nil {
+		return *x.Planned
+	}
+	return false
+}
+
+func (x *PlanFile_Task) GetSection() int32 {
+	if x != nil {
+		return x.Section
+	}
+	return 0
+}
+
+type PlanFile_Combination struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	A     int32                  `protobuf:"varint,1,opt,name=a,proto3" json:"a,omitempty"`
+	B     int32                  `protobuf:"varint,2,opt,name=b,proto3" json:"b,omitempty"`
+	// cannot | practical
+	Level         string `protobuf:"bytes,3,opt,name=level,proto3" json:"level,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Combination) Reset() {
+	*x = PlanFile_Combination{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[199]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Combination) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Combination) ProtoMessage() {}
+
+func (x *PlanFile_Combination) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[199]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Combination.ProtoReflect.Descriptor instead.
+func (*PlanFile_Combination) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 5}
+}
+
+func (x *PlanFile_Combination) GetA() int32 {
+	if x != nil {
+		return x.A
+	}
+	return 0
+}
+
+func (x *PlanFile_Combination) GetB() int32 {
+	if x != nil {
+		return x.B
+	}
+	return 0
+}
+
+func (x *PlanFile_Combination) GetLevel() string {
+	if x != nil {
+		return x.Level
+	}
+	return ""
+}
+
+type PlanFile_Field struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// stays in sight under the dates
+	Frozen        bool `protobuf:"varint,3,opt,name=frozen,proto3" json:"frozen,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Field) Reset() {
+	*x = PlanFile_Field{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[200]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Field) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Field) ProtoMessage() {}
+
+func (x *PlanFile_Field) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[200]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Field.ProtoReflect.Descriptor instead.
+func (*PlanFile_Field) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 6}
+}
+
+func (x *PlanFile_Field) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *PlanFile_Field) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PlanFile_Field) GetFrozen() bool {
+	if x != nil {
+		return x.Frozen
+	}
+	return false
+}
+
+type PlanFile_Event struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// YYYY-MM-DD
+	Date string `protobuf:"bytes,1,opt,name=date,proto3" json:"date,omitempty"`
+	// HH:MM or empty
+	StartTime string `protobuf:"bytes,2,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	// HH:MM or empty
+	EndTime string             `protobuf:"bytes,3,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
+	Details []*PlanFile_Detail `protobuf:"bytes,4,rep,name=details,proto3" json:"details,omitempty"`
+	// how many people a task needs; no place = not needed
+	Places []*PlanFile_Place `protobuf:"bytes,5,rep,name=places,proto3" json:"places,omitempty"`
+	// names set by hand, and the planner's names that were locked
+	Cells []*PlanFile_Cell `protobuf:"bytes,6,rep,name=cells,proto3" json:"cells,omitempty"`
+	// «only these can be picked»
+	Selections    []*PlanFile_Selection `protobuf:"bytes,7,rep,name=selections,proto3" json:"selections,omitempty"`
+	Answers       []*PlanFile_Answer    `protobuf:"bytes,8,rep,name=answers,proto3" json:"answers,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Event) Reset() {
+	*x = PlanFile_Event{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[201]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Event) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Event) ProtoMessage() {}
+
+func (x *PlanFile_Event) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[201]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Event.ProtoReflect.Descriptor instead.
+func (*PlanFile_Event) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 7}
+}
+
+func (x *PlanFile_Event) GetDate() string {
+	if x != nil {
+		return x.Date
+	}
+	return ""
+}
+
+func (x *PlanFile_Event) GetStartTime() string {
+	if x != nil {
+		return x.StartTime
+	}
+	return ""
+}
+
+func (x *PlanFile_Event) GetEndTime() string {
+	if x != nil {
+		return x.EndTime
+	}
+	return ""
+}
+
+func (x *PlanFile_Event) GetDetails() []*PlanFile_Detail {
+	if x != nil {
+		return x.Details
+	}
+	return nil
+}
+
+func (x *PlanFile_Event) GetPlaces() []*PlanFile_Place {
+	if x != nil {
+		return x.Places
+	}
+	return nil
+}
+
+func (x *PlanFile_Event) GetCells() []*PlanFile_Cell {
+	if x != nil {
+		return x.Cells
+	}
+	return nil
+}
+
+func (x *PlanFile_Event) GetSelections() []*PlanFile_Selection {
+	if x != nil {
+		return x.Selections
+	}
+	return nil
+}
+
+func (x *PlanFile_Event) GetAnswers() []*PlanFile_Answer {
+	if x != nil {
+		return x.Answers
+	}
+	return nil
+}
+
+type PlanFile_Detail struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Field         int32                  `protobuf:"varint,1,opt,name=field,proto3" json:"field,omitempty"`
+	Value         string                 `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Detail) Reset() {
+	*x = PlanFile_Detail{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[202]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Detail) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Detail) ProtoMessage() {}
+
+func (x *PlanFile_Detail) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[202]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Detail.ProtoReflect.Descriptor instead.
+func (*PlanFile_Detail) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 8}
+}
+
+func (x *PlanFile_Detail) GetField() int32 {
+	if x != nil {
+		return x.Field
+	}
+	return 0
+}
+
+func (x *PlanFile_Detail) GetValue() string {
+	if x != nil {
+		return x.Value
+	}
+	return ""
+}
+
+type PlanFile_Place struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Task          int32                  `protobuf:"varint,1,opt,name=task,proto3" json:"task,omitempty"`
+	Slots         int32                  `protobuf:"varint,2,opt,name=slots,proto3" json:"slots,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Place) Reset() {
+	*x = PlanFile_Place{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[203]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Place) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Place) ProtoMessage() {}
+
+func (x *PlanFile_Place) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[203]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Place.ProtoReflect.Descriptor instead.
+func (*PlanFile_Place) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 9}
+}
+
+func (x *PlanFile_Place) GetTask() int32 {
+	if x != nil {
+		return x.Task
+	}
+	return 0
+}
+
+func (x *PlanFile_Place) GetSlots() int32 {
+	if x != nil {
+		return x.Slots
+	}
+	return 0
+}
+
+type PlanFile_Cell struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Task  int32                  `protobuf:"varint,1,opt,name=task,proto3" json:"task,omitempty"`
+	// a person, or 0 with a label (a text)
+	Person int32  `protobuf:"varint,2,opt,name=person,proto3" json:"person,omitempty"`
+	Label  string `protobuf:"bytes,3,opt,name=label,proto3" json:"label,omitempty"`
+	// places a text fills; 0 = 1
+	Fills int32 `protobuf:"varint,4,opt,name=fills,proto3" json:"fills,omitempty"`
+	// a planner's name that was locked (a person only)
+	Locked        bool `protobuf:"varint,5,opt,name=locked,proto3" json:"locked,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Cell) Reset() {
+	*x = PlanFile_Cell{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[204]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Cell) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Cell) ProtoMessage() {}
+
+func (x *PlanFile_Cell) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[204]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Cell.ProtoReflect.Descriptor instead.
+func (*PlanFile_Cell) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 10}
+}
+
+func (x *PlanFile_Cell) GetTask() int32 {
+	if x != nil {
+		return x.Task
+	}
+	return 0
+}
+
+func (x *PlanFile_Cell) GetPerson() int32 {
+	if x != nil {
+		return x.Person
+	}
+	return 0
+}
+
+func (x *PlanFile_Cell) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *PlanFile_Cell) GetFills() int32 {
+	if x != nil {
+		return x.Fills
+	}
+	return 0
+}
+
+func (x *PlanFile_Cell) GetLocked() bool {
+	if x != nil {
+		return x.Locked
+	}
+	return false
+}
+
+type PlanFile_Selection struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Task          int32                  `protobuf:"varint,1,opt,name=task,proto3" json:"task,omitempty"`
+	People        []int32                `protobuf:"varint,2,rep,packed,name=people,proto3" json:"people,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Selection) Reset() {
+	*x = PlanFile_Selection{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[205]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Selection) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Selection) ProtoMessage() {}
+
+func (x *PlanFile_Selection) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[205]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Selection.ProtoReflect.Descriptor instead.
+func (*PlanFile_Selection) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 11}
+}
+
+func (x *PlanFile_Selection) GetTask() int32 {
+	if x != nil {
+		return x.Task
+	}
+	return 0
+}
+
+func (x *PlanFile_Selection) GetPeople() []int32 {
+	if x != nil {
+		return x.People
+	}
+	return nil
+}
+
+type PlanFile_Answer struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Person int32                  `protobuf:"varint,1,opt,name=person,proto3" json:"person,omitempty"`
+	// never | poor | good | empty
+	Level string `protobuf:"bytes,2,opt,name=level,proto3" json:"level,omitempty"`
+	// the note on the answer
+	Note          string `protobuf:"bytes,3,opt,name=note,proto3" json:"note,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PlanFile_Answer) Reset() {
+	*x = PlanFile_Answer{}
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[206]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PlanFile_Answer) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PlanFile_Answer) ProtoMessage() {}
+
+func (x *PlanFile_Answer) ProtoReflect() protoreflect.Message {
+	mi := &file_dutyplan_v1_dutyplan_proto_msgTypes[206]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PlanFile_Answer.ProtoReflect.Descriptor instead.
+func (*PlanFile_Answer) Descriptor() ([]byte, []int) {
+	return file_dutyplan_v1_dutyplan_proto_rawDescGZIP(), []int{113, 12}
+}
+
+func (x *PlanFile_Answer) GetPerson() int32 {
+	if x != nil {
+		return x.Person
+	}
+	return 0
+}
+
+func (x *PlanFile_Answer) GetLevel() string {
+	if x != nil {
+		return x.Level
+	}
+	return ""
+}
+
+func (x *PlanFile_Answer) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
 }
 
 var File_dutyplan_v1_dutyplan_proto protoreflect.FileDescriptor
@@ -10953,7 +12162,100 @@ const file_dutyplan_v1_dutyplan_proto_rawDesc = "" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x14\n" +
 	"\x05table\x18\x04 \x01(\bR\x05table\">\n" +
 	"\x15DuplicatePlanResponse\x12%\n" +
-	"\x04plan\x18\x01 \x01(\v2\x11.dutyplan.v1.PlanR\x04plan\"6\n" +
+	"\x04plan\x18\x01 \x01(\v2\x11.dutyplan.v1.PlanR\x04plan\":\n" +
+	"\x12GetPlanFileRequest\x12\x10\n" +
+	"\x03org\x18\x01 \x01(\tR\x03org\x12\x12\n" +
+	"\x04plan\x18\x02 \x01(\tR\x04plan\"@\n" +
+	"\x13GetPlanFileResponse\x12)\n" +
+	"\x04file\x18\x01 \x01(\v2\x15.dutyplan.v1.PlanFileR\x04file\"d\n" +
+	"\x11ImportPlanRequest\x12\x10\n" +
+	"\x03org\x18\x01 \x01(\tR\x03org\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12)\n" +
+	"\x04file\x18\x03 \x01(\v2\x15.dutyplan.v1.PlanFileR\x04file\";\n" +
+	"\x12ImportPlanResponse\x12%\n" +
+	"\x04plan\x18\x01 \x01(\v2\x11.dutyplan.v1.PlanR\x04plan\"e\n" +
+	"\x12RestorePlanRequest\x12\x10\n" +
+	"\x03org\x18\x01 \x01(\tR\x03org\x12\x12\n" +
+	"\x04plan\x18\x02 \x01(\tR\x04plan\x12)\n" +
+	"\x04file\x18\x03 \x01(\v2\x15.dutyplan.v1.PlanFileR\x04file\"\x15\n" +
+	"\x13RestorePlanResponse\"\xce\x0e\n" +
+	"\bPlanFile\x12\x16\n" +
+	"\x06format\x18\x01 \x01(\tR\x06format\x12\x18\n" +
+	"\aversion\x18\x02 \x01(\x05R\aversion\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12<\n" +
+	"\aweights\x18\x04 \x03(\v2\".dutyplan.v1.PlanFile.WeightsEntryR\aweights\x12F\n" +
+	"\x0fperson_sections\x18\x05 \x03(\v2\x1d.dutyplan.v1.PlanFile.SectionR\x0epersonSections\x124\n" +
+	"\x06people\x18\x06 \x03(\v2\x1c.dutyplan.v1.PlanFile.PersonR\x06people\x12B\n" +
+	"\rtask_sections\x18\a \x03(\v2\x1d.dutyplan.v1.PlanFile.SectionR\ftaskSections\x120\n" +
+	"\x05tasks\x18\b \x03(\v2\x1a.dutyplan.v1.PlanFile.TaskR\x05tasks\x12E\n" +
+	"\fcombinations\x18\t \x03(\v2!.dutyplan.v1.PlanFile.CombinationR\fcombinations\x123\n" +
+	"\x06fields\x18\n" +
+	" \x03(\v2\x1b.dutyplan.v1.PlanFile.FieldR\x06fields\x123\n" +
+	"\x06events\x18\v \x03(\v2\x1b.dutyplan.v1.PlanFile.EventR\x06events\x1a:\n" +
+	"\fWeightsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x01R\x05value:\x028\x01\x1a-\n" +
+	"\aSection\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x1a\xad\x01\n" +
+	"\x06Person\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
+	"\n" +
+	"proposable\x18\x03 \x01(\bH\x00R\n" +
+	"proposable\x88\x01\x01\x12\x18\n" +
+	"\asection\x18\x04 \x01(\x05R\asection\x121\n" +
+	"\x05tasks\x18\x05 \x03(\v2\x1b.dutyplan.v1.PlanFile.LevelR\x05tasksB\r\n" +
+	"\v_proposable\x1a1\n" +
+	"\x05Level\x12\x12\n" +
+	"\x04task\x18\x01 \x01(\x05R\x04task\x12\x14\n" +
+	"\x05level\x18\x02 \x01(\tR\x05level\x1ao\n" +
+	"\x04Task\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1d\n" +
+	"\aplanned\x18\x03 \x01(\bH\x00R\aplanned\x88\x01\x01\x12\x18\n" +
+	"\asection\x18\x04 \x01(\x05R\asectionB\n" +
+	"\n" +
+	"\b_planned\x1a?\n" +
+	"\vCombination\x12\f\n" +
+	"\x01a\x18\x01 \x01(\x05R\x01a\x12\f\n" +
+	"\x01b\x18\x02 \x01(\x05R\x01b\x12\x14\n" +
+	"\x05level\x18\x03 \x01(\tR\x05level\x1aC\n" +
+	"\x05Field\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
+	"\x06frozen\x18\x03 \x01(\bR\x06frozen\x1a\xed\x02\n" +
+	"\x05Event\x12\x12\n" +
+	"\x04date\x18\x01 \x01(\tR\x04date\x12\x1d\n" +
+	"\n" +
+	"start_time\x18\x02 \x01(\tR\tstartTime\x12\x19\n" +
+	"\bend_time\x18\x03 \x01(\tR\aendTime\x126\n" +
+	"\adetails\x18\x04 \x03(\v2\x1c.dutyplan.v1.PlanFile.DetailR\adetails\x123\n" +
+	"\x06places\x18\x05 \x03(\v2\x1b.dutyplan.v1.PlanFile.PlaceR\x06places\x120\n" +
+	"\x05cells\x18\x06 \x03(\v2\x1a.dutyplan.v1.PlanFile.CellR\x05cells\x12?\n" +
+	"\n" +
+	"selections\x18\a \x03(\v2\x1f.dutyplan.v1.PlanFile.SelectionR\n" +
+	"selections\x126\n" +
+	"\aanswers\x18\b \x03(\v2\x1c.dutyplan.v1.PlanFile.AnswerR\aanswers\x1a4\n" +
+	"\x06Detail\x12\x14\n" +
+	"\x05field\x18\x01 \x01(\x05R\x05field\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\x1a1\n" +
+	"\x05Place\x12\x12\n" +
+	"\x04task\x18\x01 \x01(\x05R\x04task\x12\x14\n" +
+	"\x05slots\x18\x02 \x01(\x05R\x05slots\x1av\n" +
+	"\x04Cell\x12\x12\n" +
+	"\x04task\x18\x01 \x01(\x05R\x04task\x12\x16\n" +
+	"\x06person\x18\x02 \x01(\x05R\x06person\x12\x14\n" +
+	"\x05label\x18\x03 \x01(\tR\x05label\x12\x14\n" +
+	"\x05fills\x18\x04 \x01(\x05R\x05fills\x12\x16\n" +
+	"\x06locked\x18\x05 \x01(\bR\x06locked\x1a7\n" +
+	"\tSelection\x12\x12\n" +
+	"\x04task\x18\x01 \x01(\x05R\x04task\x12\x16\n" +
+	"\x06people\x18\x02 \x03(\x05R\x06people\x1aJ\n" +
+	"\x06Answer\x12\x16\n" +
+	"\x06person\x18\x01 \x01(\x05R\x06person\x12\x14\n" +
+	"\x05level\x18\x02 \x01(\tR\x05level\x12\x12\n" +
+	"\x04note\x18\x03 \x01(\tR\x04note\"6\n" +
 	"\x0eGetPlanRequest\x12\x10\n" +
 	"\x03org\x18\x01 \x01(\tR\x03org\x12\x12\n" +
 	"\x04plan\x18\x02 \x01(\tR\x04plan\"8\n" +
@@ -11267,12 +12569,16 @@ const file_dutyplan_v1_dutyplan_proto_rawDesc = "" +
 	"\x11CreateTaskSection\x12%.dutyplan.v1.CreateTaskSectionRequest\x1a&.dutyplan.v1.CreateTaskSectionResponse\x12b\n" +
 	"\x11RenameTaskSection\x12%.dutyplan.v1.RenameTaskSectionRequest\x1a&.dutyplan.v1.RenameTaskSectionResponse\x12\\\n" +
 	"\x0fMoveTaskSection\x12#.dutyplan.v1.MoveTaskSectionRequest\x1a$.dutyplan.v1.MoveTaskSectionResponse\x12b\n" +
-	"\x11DeleteTaskSection\x12%.dutyplan.v1.DeleteTaskSectionRequest\x1a&.dutyplan.v1.DeleteTaskSectionResponse2\xe4\x11\n" +
+	"\x11DeleteTaskSection\x12%.dutyplan.v1.DeleteTaskSectionRequest\x1a&.dutyplan.v1.DeleteTaskSectionResponse2\xd7\x13\n" +
 	"\vPlanService\x12J\n" +
 	"\tListPlans\x12\x1d.dutyplan.v1.ListPlansRequest\x1a\x1e.dutyplan.v1.ListPlansResponse\x12M\n" +
 	"\n" +
 	"CreatePlan\x12\x1e.dutyplan.v1.CreatePlanRequest\x1a\x1f.dutyplan.v1.CreatePlanResponse\x12V\n" +
-	"\rDuplicatePlan\x12!.dutyplan.v1.DuplicatePlanRequest\x1a\".dutyplan.v1.DuplicatePlanResponse\x12D\n" +
+	"\rDuplicatePlan\x12!.dutyplan.v1.DuplicatePlanRequest\x1a\".dutyplan.v1.DuplicatePlanResponse\x12P\n" +
+	"\vGetPlanFile\x12\x1f.dutyplan.v1.GetPlanFileRequest\x1a .dutyplan.v1.GetPlanFileResponse\x12M\n" +
+	"\n" +
+	"ImportPlan\x12\x1e.dutyplan.v1.ImportPlanRequest\x1a\x1f.dutyplan.v1.ImportPlanResponse\x12P\n" +
+	"\vRestorePlan\x12\x1f.dutyplan.v1.RestorePlanRequest\x1a .dutyplan.v1.RestorePlanResponse\x12D\n" +
 	"\aGetPlan\x12\x1b.dutyplan.v1.GetPlanRequest\x1a\x1c.dutyplan.v1.GetPlanResponse\x12M\n" +
 	"\n" +
 	"RenamePlan\x12\x1e.dutyplan.v1.RenamePlanRequest\x1a\x1f.dutyplan.v1.RenamePlanResponse\x12M\n" +
@@ -11336,7 +12642,7 @@ func file_dutyplan_v1_dutyplan_proto_rawDescGZIP() []byte {
 	return file_dutyplan_v1_dutyplan_proto_rawDescData
 }
 
-var file_dutyplan_v1_dutyplan_proto_msgTypes = make([]protoimpl.MessageInfo, 188)
+var file_dutyplan_v1_dutyplan_proto_msgTypes = make([]protoimpl.MessageInfo, 208)
 var file_dutyplan_v1_dutyplan_proto_goTypes = []any{
 	(*Problem)(nil),                     // 0: dutyplan.v1.Problem
 	(*Org)(nil),                         // 1: dutyplan.v1.Org
@@ -11445,91 +12751,111 @@ var file_dutyplan_v1_dutyplan_proto_goTypes = []any{
 	(*CreatePlanResponse)(nil),          // 104: dutyplan.v1.CreatePlanResponse
 	(*DuplicatePlanRequest)(nil),        // 105: dutyplan.v1.DuplicatePlanRequest
 	(*DuplicatePlanResponse)(nil),       // 106: dutyplan.v1.DuplicatePlanResponse
-	(*GetPlanRequest)(nil),              // 107: dutyplan.v1.GetPlanRequest
-	(*GetPlanResponse)(nil),             // 108: dutyplan.v1.GetPlanResponse
-	(*RenamePlanRequest)(nil),           // 109: dutyplan.v1.RenamePlanRequest
-	(*RenamePlanResponse)(nil),          // 110: dutyplan.v1.RenamePlanResponse
-	(*DeletePlanRequest)(nil),           // 111: dutyplan.v1.DeletePlanRequest
-	(*DeletePlanResponse)(nil),          // 112: dutyplan.v1.DeletePlanResponse
-	(*ListEventsRequest)(nil),           // 113: dutyplan.v1.ListEventsRequest
-	(*ListEventsResponse)(nil),          // 114: dutyplan.v1.ListEventsResponse
-	(*AddEventsRequest)(nil),            // 115: dutyplan.v1.AddEventsRequest
-	(*AddEventsResponse)(nil),           // 116: dutyplan.v1.AddEventsResponse
-	(*CopyEventRequest)(nil),            // 117: dutyplan.v1.CopyEventRequest
-	(*CopyEventResponse)(nil),           // 118: dutyplan.v1.CopyEventResponse
-	(*UpdateEventRequest)(nil),          // 119: dutyplan.v1.UpdateEventRequest
-	(*UpdateEventResponse)(nil),         // 120: dutyplan.v1.UpdateEventResponse
-	(*DeleteEventRequest)(nil),          // 121: dutyplan.v1.DeleteEventRequest
-	(*DeleteEventResponse)(nil),         // 122: dutyplan.v1.DeleteEventResponse
-	(*ListPlacesRequest)(nil),           // 123: dutyplan.v1.ListPlacesRequest
-	(*ListPlacesResponse)(nil),          // 124: dutyplan.v1.ListPlacesResponse
-	(*SetPlacesRequest)(nil),            // 125: dutyplan.v1.SetPlacesRequest
-	(*SetPlacesResponse)(nil),           // 126: dutyplan.v1.SetPlacesResponse
-	(*ResetPlacesRequest)(nil),          // 127: dutyplan.v1.ResetPlacesRequest
-	(*ResetPlacesResponse)(nil),         // 128: dutyplan.v1.ResetPlacesResponse
-	(*SetPlacesManyRequest)(nil),        // 129: dutyplan.v1.SetPlacesManyRequest
-	(*SetPlacesManyResponse)(nil),       // 130: dutyplan.v1.SetPlacesManyResponse
-	(*ListFieldsRequest)(nil),           // 131: dutyplan.v1.ListFieldsRequest
-	(*ListFieldsResponse)(nil),          // 132: dutyplan.v1.ListFieldsResponse
-	(*AddFieldRequest)(nil),             // 133: dutyplan.v1.AddFieldRequest
-	(*AddFieldResponse)(nil),            // 134: dutyplan.v1.AddFieldResponse
-	(*RenameFieldRequest)(nil),          // 135: dutyplan.v1.RenameFieldRequest
-	(*RenameFieldResponse)(nil),         // 136: dutyplan.v1.RenameFieldResponse
-	(*MoveFieldRequest)(nil),            // 137: dutyplan.v1.MoveFieldRequest
-	(*MoveFieldResponse)(nil),           // 138: dutyplan.v1.MoveFieldResponse
-	(*FreezeFieldRequest)(nil),          // 139: dutyplan.v1.FreezeFieldRequest
-	(*FreezeFieldResponse)(nil),         // 140: dutyplan.v1.FreezeFieldResponse
-	(*DeleteFieldRequest)(nil),          // 141: dutyplan.v1.DeleteFieldRequest
-	(*DeleteFieldResponse)(nil),         // 142: dutyplan.v1.DeleteFieldResponse
-	(*SetFieldValueRequest)(nil),        // 143: dutyplan.v1.SetFieldValueRequest
-	(*SetFieldValueResponse)(nil),       // 144: dutyplan.v1.SetFieldValueResponse
-	(*ListAnswersRequest)(nil),          // 145: dutyplan.v1.ListAnswersRequest
-	(*ListAnswersResponse)(nil),         // 146: dutyplan.v1.ListAnswersResponse
-	(*SetAvailabilityRequest)(nil),      // 147: dutyplan.v1.SetAvailabilityRequest
-	(*SetAvailabilityResponse)(nil),     // 148: dutyplan.v1.SetAvailabilityResponse
-	(*SetPersonTaskRequest)(nil),        // 149: dutyplan.v1.SetPersonTaskRequest
-	(*SetPersonTaskResponse)(nil),       // 150: dutyplan.v1.SetPersonTaskResponse
-	(*RemovePersonTaskRequest)(nil),     // 151: dutyplan.v1.RemovePersonTaskRequest
-	(*RemovePersonTaskResponse)(nil),    // 152: dutyplan.v1.RemovePersonTaskResponse
-	(*SetNoteRequest)(nil),              // 153: dutyplan.v1.SetNoteRequest
-	(*SetNoteResponse)(nil),             // 154: dutyplan.v1.SetNoteResponse
-	(*SetAnswersRequest)(nil),           // 155: dutyplan.v1.SetAnswersRequest
-	(*SetAnswersResponse)(nil),          // 156: dutyplan.v1.SetAnswersResponse
-	(*ListCellsRequest)(nil),            // 157: dutyplan.v1.ListCellsRequest
-	(*ListCellsResponse)(nil),           // 158: dutyplan.v1.ListCellsResponse
-	(*AddCellRequest)(nil),              // 159: dutyplan.v1.AddCellRequest
-	(*AddCellResponse)(nil),             // 160: dutyplan.v1.AddCellResponse
-	(*DeleteCellRequest)(nil),           // 161: dutyplan.v1.DeleteCellRequest
-	(*DeleteCellResponse)(nil),          // 162: dutyplan.v1.DeleteCellResponse
-	(*ListPoolsRequest)(nil),            // 163: dutyplan.v1.ListPoolsRequest
-	(*ListPoolsResponse)(nil),           // 164: dutyplan.v1.ListPoolsResponse
-	(*SetPoolRequest)(nil),              // 165: dutyplan.v1.SetPoolRequest
-	(*SetPoolResponse)(nil),             // 166: dutyplan.v1.SetPoolResponse
-	(*SetLocksRequest)(nil),             // 167: dutyplan.v1.SetLocksRequest
-	(*SetLocksResponse)(nil),            // 168: dutyplan.v1.SetLocksResponse
-	(*SetDraftAsideRequest)(nil),        // 169: dutyplan.v1.SetDraftAsideRequest
-	(*SetDraftAsideResponse)(nil),       // 170: dutyplan.v1.SetDraftAsideResponse
-	(*ClearDraftAsideRequest)(nil),      // 171: dutyplan.v1.ClearDraftAsideRequest
-	(*ClearDraftAsideResponse)(nil),     // 172: dutyplan.v1.ClearDraftAsideResponse
-	(*GetWeightsRequest)(nil),           // 173: dutyplan.v1.GetWeightsRequest
-	(*GetWeightsResponse)(nil),          // 174: dutyplan.v1.GetWeightsResponse
-	(*SetWeightsRequest)(nil),           // 175: dutyplan.v1.SetWeightsRequest
-	(*SetWeightsResponse)(nil),          // 176: dutyplan.v1.SetWeightsResponse
-	(*StartRunRequest)(nil),             // 177: dutyplan.v1.StartRunRequest
-	(*StartRunResponse)(nil),            // 178: dutyplan.v1.StartRunResponse
-	(*ListRunsRequest)(nil),             // 179: dutyplan.v1.ListRunsRequest
-	(*ListRunsResponse)(nil),            // 180: dutyplan.v1.ListRunsResponse
-	(*GetRunRequest)(nil),               // 181: dutyplan.v1.GetRunRequest
-	(*GetRunResponse)(nil),              // 182: dutyplan.v1.GetRunResponse
-	(*PinRunRequest)(nil),               // 183: dutyplan.v1.PinRunRequest
-	(*PinRunResponse)(nil),              // 184: dutyplan.v1.PinRunResponse
-	(*UnpinRunRequest)(nil),             // 185: dutyplan.v1.UnpinRunRequest
-	(*UnpinRunResponse)(nil),            // 186: dutyplan.v1.UnpinRunResponse
-	nil,                                 // 187: dutyplan.v1.SetAvailabilityRequest.LevelsEntry
-	(*structpb.Struct)(nil),             // 188: google.protobuf.Struct
+	(*GetPlanFileRequest)(nil),          // 107: dutyplan.v1.GetPlanFileRequest
+	(*GetPlanFileResponse)(nil),         // 108: dutyplan.v1.GetPlanFileResponse
+	(*ImportPlanRequest)(nil),           // 109: dutyplan.v1.ImportPlanRequest
+	(*ImportPlanResponse)(nil),          // 110: dutyplan.v1.ImportPlanResponse
+	(*RestorePlanRequest)(nil),          // 111: dutyplan.v1.RestorePlanRequest
+	(*RestorePlanResponse)(nil),         // 112: dutyplan.v1.RestorePlanResponse
+	(*PlanFile)(nil),                    // 113: dutyplan.v1.PlanFile
+	(*GetPlanRequest)(nil),              // 114: dutyplan.v1.GetPlanRequest
+	(*GetPlanResponse)(nil),             // 115: dutyplan.v1.GetPlanResponse
+	(*RenamePlanRequest)(nil),           // 116: dutyplan.v1.RenamePlanRequest
+	(*RenamePlanResponse)(nil),          // 117: dutyplan.v1.RenamePlanResponse
+	(*DeletePlanRequest)(nil),           // 118: dutyplan.v1.DeletePlanRequest
+	(*DeletePlanResponse)(nil),          // 119: dutyplan.v1.DeletePlanResponse
+	(*ListEventsRequest)(nil),           // 120: dutyplan.v1.ListEventsRequest
+	(*ListEventsResponse)(nil),          // 121: dutyplan.v1.ListEventsResponse
+	(*AddEventsRequest)(nil),            // 122: dutyplan.v1.AddEventsRequest
+	(*AddEventsResponse)(nil),           // 123: dutyplan.v1.AddEventsResponse
+	(*CopyEventRequest)(nil),            // 124: dutyplan.v1.CopyEventRequest
+	(*CopyEventResponse)(nil),           // 125: dutyplan.v1.CopyEventResponse
+	(*UpdateEventRequest)(nil),          // 126: dutyplan.v1.UpdateEventRequest
+	(*UpdateEventResponse)(nil),         // 127: dutyplan.v1.UpdateEventResponse
+	(*DeleteEventRequest)(nil),          // 128: dutyplan.v1.DeleteEventRequest
+	(*DeleteEventResponse)(nil),         // 129: dutyplan.v1.DeleteEventResponse
+	(*ListPlacesRequest)(nil),           // 130: dutyplan.v1.ListPlacesRequest
+	(*ListPlacesResponse)(nil),          // 131: dutyplan.v1.ListPlacesResponse
+	(*SetPlacesRequest)(nil),            // 132: dutyplan.v1.SetPlacesRequest
+	(*SetPlacesResponse)(nil),           // 133: dutyplan.v1.SetPlacesResponse
+	(*ResetPlacesRequest)(nil),          // 134: dutyplan.v1.ResetPlacesRequest
+	(*ResetPlacesResponse)(nil),         // 135: dutyplan.v1.ResetPlacesResponse
+	(*SetPlacesManyRequest)(nil),        // 136: dutyplan.v1.SetPlacesManyRequest
+	(*SetPlacesManyResponse)(nil),       // 137: dutyplan.v1.SetPlacesManyResponse
+	(*ListFieldsRequest)(nil),           // 138: dutyplan.v1.ListFieldsRequest
+	(*ListFieldsResponse)(nil),          // 139: dutyplan.v1.ListFieldsResponse
+	(*AddFieldRequest)(nil),             // 140: dutyplan.v1.AddFieldRequest
+	(*AddFieldResponse)(nil),            // 141: dutyplan.v1.AddFieldResponse
+	(*RenameFieldRequest)(nil),          // 142: dutyplan.v1.RenameFieldRequest
+	(*RenameFieldResponse)(nil),         // 143: dutyplan.v1.RenameFieldResponse
+	(*MoveFieldRequest)(nil),            // 144: dutyplan.v1.MoveFieldRequest
+	(*MoveFieldResponse)(nil),           // 145: dutyplan.v1.MoveFieldResponse
+	(*FreezeFieldRequest)(nil),          // 146: dutyplan.v1.FreezeFieldRequest
+	(*FreezeFieldResponse)(nil),         // 147: dutyplan.v1.FreezeFieldResponse
+	(*DeleteFieldRequest)(nil),          // 148: dutyplan.v1.DeleteFieldRequest
+	(*DeleteFieldResponse)(nil),         // 149: dutyplan.v1.DeleteFieldResponse
+	(*SetFieldValueRequest)(nil),        // 150: dutyplan.v1.SetFieldValueRequest
+	(*SetFieldValueResponse)(nil),       // 151: dutyplan.v1.SetFieldValueResponse
+	(*ListAnswersRequest)(nil),          // 152: dutyplan.v1.ListAnswersRequest
+	(*ListAnswersResponse)(nil),         // 153: dutyplan.v1.ListAnswersResponse
+	(*SetAvailabilityRequest)(nil),      // 154: dutyplan.v1.SetAvailabilityRequest
+	(*SetAvailabilityResponse)(nil),     // 155: dutyplan.v1.SetAvailabilityResponse
+	(*SetPersonTaskRequest)(nil),        // 156: dutyplan.v1.SetPersonTaskRequest
+	(*SetPersonTaskResponse)(nil),       // 157: dutyplan.v1.SetPersonTaskResponse
+	(*RemovePersonTaskRequest)(nil),     // 158: dutyplan.v1.RemovePersonTaskRequest
+	(*RemovePersonTaskResponse)(nil),    // 159: dutyplan.v1.RemovePersonTaskResponse
+	(*SetNoteRequest)(nil),              // 160: dutyplan.v1.SetNoteRequest
+	(*SetNoteResponse)(nil),             // 161: dutyplan.v1.SetNoteResponse
+	(*SetAnswersRequest)(nil),           // 162: dutyplan.v1.SetAnswersRequest
+	(*SetAnswersResponse)(nil),          // 163: dutyplan.v1.SetAnswersResponse
+	(*ListCellsRequest)(nil),            // 164: dutyplan.v1.ListCellsRequest
+	(*ListCellsResponse)(nil),           // 165: dutyplan.v1.ListCellsResponse
+	(*AddCellRequest)(nil),              // 166: dutyplan.v1.AddCellRequest
+	(*AddCellResponse)(nil),             // 167: dutyplan.v1.AddCellResponse
+	(*DeleteCellRequest)(nil),           // 168: dutyplan.v1.DeleteCellRequest
+	(*DeleteCellResponse)(nil),          // 169: dutyplan.v1.DeleteCellResponse
+	(*ListPoolsRequest)(nil),            // 170: dutyplan.v1.ListPoolsRequest
+	(*ListPoolsResponse)(nil),           // 171: dutyplan.v1.ListPoolsResponse
+	(*SetPoolRequest)(nil),              // 172: dutyplan.v1.SetPoolRequest
+	(*SetPoolResponse)(nil),             // 173: dutyplan.v1.SetPoolResponse
+	(*SetLocksRequest)(nil),             // 174: dutyplan.v1.SetLocksRequest
+	(*SetLocksResponse)(nil),            // 175: dutyplan.v1.SetLocksResponse
+	(*SetDraftAsideRequest)(nil),        // 176: dutyplan.v1.SetDraftAsideRequest
+	(*SetDraftAsideResponse)(nil),       // 177: dutyplan.v1.SetDraftAsideResponse
+	(*ClearDraftAsideRequest)(nil),      // 178: dutyplan.v1.ClearDraftAsideRequest
+	(*ClearDraftAsideResponse)(nil),     // 179: dutyplan.v1.ClearDraftAsideResponse
+	(*GetWeightsRequest)(nil),           // 180: dutyplan.v1.GetWeightsRequest
+	(*GetWeightsResponse)(nil),          // 181: dutyplan.v1.GetWeightsResponse
+	(*SetWeightsRequest)(nil),           // 182: dutyplan.v1.SetWeightsRequest
+	(*SetWeightsResponse)(nil),          // 183: dutyplan.v1.SetWeightsResponse
+	(*StartRunRequest)(nil),             // 184: dutyplan.v1.StartRunRequest
+	(*StartRunResponse)(nil),            // 185: dutyplan.v1.StartRunResponse
+	(*ListRunsRequest)(nil),             // 186: dutyplan.v1.ListRunsRequest
+	(*ListRunsResponse)(nil),            // 187: dutyplan.v1.ListRunsResponse
+	(*GetRunRequest)(nil),               // 188: dutyplan.v1.GetRunRequest
+	(*GetRunResponse)(nil),              // 189: dutyplan.v1.GetRunResponse
+	(*PinRunRequest)(nil),               // 190: dutyplan.v1.PinRunRequest
+	(*PinRunResponse)(nil),              // 191: dutyplan.v1.PinRunResponse
+	(*UnpinRunRequest)(nil),             // 192: dutyplan.v1.UnpinRunRequest
+	(*UnpinRunResponse)(nil),            // 193: dutyplan.v1.UnpinRunResponse
+	nil,                                 // 194: dutyplan.v1.PlanFile.WeightsEntry
+	(*PlanFile_Section)(nil),            // 195: dutyplan.v1.PlanFile.Section
+	(*PlanFile_Person)(nil),             // 196: dutyplan.v1.PlanFile.Person
+	(*PlanFile_Level)(nil),              // 197: dutyplan.v1.PlanFile.Level
+	(*PlanFile_Task)(nil),               // 198: dutyplan.v1.PlanFile.Task
+	(*PlanFile_Combination)(nil),        // 199: dutyplan.v1.PlanFile.Combination
+	(*PlanFile_Field)(nil),              // 200: dutyplan.v1.PlanFile.Field
+	(*PlanFile_Event)(nil),              // 201: dutyplan.v1.PlanFile.Event
+	(*PlanFile_Detail)(nil),             // 202: dutyplan.v1.PlanFile.Detail
+	(*PlanFile_Place)(nil),              // 203: dutyplan.v1.PlanFile.Place
+	(*PlanFile_Cell)(nil),               // 204: dutyplan.v1.PlanFile.Cell
+	(*PlanFile_Selection)(nil),          // 205: dutyplan.v1.PlanFile.Selection
+	(*PlanFile_Answer)(nil),             // 206: dutyplan.v1.PlanFile.Answer
+	nil,                                 // 207: dutyplan.v1.SetAvailabilityRequest.LevelsEntry
+	(*structpb.Struct)(nil),             // 208: google.protobuf.Struct
 }
 var file_dutyplan_v1_dutyplan_proto_depIdxs = []int32{
-	188, // 0: dutyplan.v1.Problem.params:type_name -> google.protobuf.Struct
+	208, // 0: dutyplan.v1.Problem.params:type_name -> google.protobuf.Struct
 	26,  // 1: dutyplan.v1.Cell.people:type_name -> dutyplan.v1.CellPerson
 	27,  // 2: dutyplan.v1.Cell.texts:type_name -> dutyplan.v1.CellText
 	28,  // 3: dutyplan.v1.EventRow.cells:type_name -> dutyplan.v1.Cell
@@ -11557,198 +12883,222 @@ var file_dutyplan_v1_dutyplan_proto_depIdxs = []int32{
 	2,   // 25: dutyplan.v1.ListPlansResponse.plans:type_name -> dutyplan.v1.Plan
 	2,   // 26: dutyplan.v1.CreatePlanResponse.plan:type_name -> dutyplan.v1.Plan
 	2,   // 27: dutyplan.v1.DuplicatePlanResponse.plan:type_name -> dutyplan.v1.Plan
-	2,   // 28: dutyplan.v1.GetPlanResponse.plan:type_name -> dutyplan.v1.Plan
-	2,   // 29: dutyplan.v1.RenamePlanResponse.plan:type_name -> dutyplan.v1.Plan
-	10,  // 30: dutyplan.v1.ListEventsResponse.events:type_name -> dutyplan.v1.Event
-	10,  // 31: dutyplan.v1.AddEventsResponse.events:type_name -> dutyplan.v1.Event
-	10,  // 32: dutyplan.v1.CopyEventResponse.events:type_name -> dutyplan.v1.Event
-	10,  // 33: dutyplan.v1.UpdateEventResponse.event:type_name -> dutyplan.v1.Event
-	11,  // 34: dutyplan.v1.ListPlacesResponse.places:type_name -> dutyplan.v1.EventPlaces
-	20,  // 35: dutyplan.v1.SetPlacesManyRequest.places:type_name -> dutyplan.v1.Places
-	12,  // 36: dutyplan.v1.ListFieldsResponse.fields:type_name -> dutyplan.v1.PlanField
-	13,  // 37: dutyplan.v1.ListFieldsResponse.values:type_name -> dutyplan.v1.FieldValue
-	12,  // 38: dutyplan.v1.AddFieldResponse.field:type_name -> dutyplan.v1.PlanField
-	12,  // 39: dutyplan.v1.RenameFieldResponse.field:type_name -> dutyplan.v1.PlanField
-	14,  // 40: dutyplan.v1.ListAnswersResponse.events:type_name -> dutyplan.v1.EventAnswer
-	15,  // 41: dutyplan.v1.ListAnswersResponse.tasks:type_name -> dutyplan.v1.TaskAnswer
-	16,  // 42: dutyplan.v1.ListAnswersResponse.notes:type_name -> dutyplan.v1.AnswerNote
-	187, // 43: dutyplan.v1.SetAvailabilityRequest.levels:type_name -> dutyplan.v1.SetAvailabilityRequest.LevelsEntry
-	19,  // 44: dutyplan.v1.SetAnswersRequest.answers:type_name -> dutyplan.v1.Answer
-	17,  // 45: dutyplan.v1.ListCellsResponse.cells:type_name -> dutyplan.v1.ManualCell
-	17,  // 46: dutyplan.v1.AddCellResponse.cell:type_name -> dutyplan.v1.ManualCell
-	18,  // 47: dutyplan.v1.ListPoolsResponse.pools:type_name -> dutyplan.v1.Pool
-	21,  // 48: dutyplan.v1.SetLocksRequest.locks:type_name -> dutyplan.v1.Lock
-	22,  // 49: dutyplan.v1.GetWeightsResponse.specs:type_name -> dutyplan.v1.WeightSpec
-	188, // 50: dutyplan.v1.GetWeightsResponse.values:type_name -> google.protobuf.Struct
-	188, // 51: dutyplan.v1.SetWeightsRequest.values:type_name -> google.protobuf.Struct
-	22,  // 52: dutyplan.v1.SetWeightsResponse.specs:type_name -> dutyplan.v1.WeightSpec
-	188, // 53: dutyplan.v1.SetWeightsResponse.values:type_name -> google.protobuf.Struct
-	23,  // 54: dutyplan.v1.ListRunsResponse.runs:type_name -> dutyplan.v1.Run
-	24,  // 55: dutyplan.v1.GetRunResponse.run:type_name -> dutyplan.v1.RunInfo
-	25,  // 56: dutyplan.v1.GetRunResponse.tasks:type_name -> dutyplan.v1.SnapTask
-	29,  // 57: dutyplan.v1.GetRunResponse.events:type_name -> dutyplan.v1.EventRow
-	30,  // 58: dutyplan.v1.GetRunResponse.load:type_name -> dutyplan.v1.LoadRow
-	31,  // 59: dutyplan.v1.AccountService.Health:input_type -> dutyplan.v1.HealthRequest
-	33,  // 60: dutyplan.v1.AccountService.Me:input_type -> dutyplan.v1.MeRequest
-	35,  // 61: dutyplan.v1.AccountService.ListOrgs:input_type -> dutyplan.v1.ListOrgsRequest
-	37,  // 62: dutyplan.v1.AccountService.CreateOrg:input_type -> dutyplan.v1.CreateOrgRequest
-	39,  // 63: dutyplan.v1.OrgService.GetOrg:input_type -> dutyplan.v1.GetOrgRequest
-	41,  // 64: dutyplan.v1.OrgService.RenameOrg:input_type -> dutyplan.v1.RenameOrgRequest
-	43,  // 65: dutyplan.v1.OrgService.DeleteOrg:input_type -> dutyplan.v1.DeleteOrgRequest
-	45,  // 66: dutyplan.v1.OrgService.ListMembers:input_type -> dutyplan.v1.ListMembersRequest
-	47,  // 67: dutyplan.v1.OrgService.SetMemberRole:input_type -> dutyplan.v1.SetMemberRoleRequest
-	49,  // 68: dutyplan.v1.OrgService.RemoveMember:input_type -> dutyplan.v1.RemoveMemberRequest
-	51,  // 69: dutyplan.v1.OrgService.ListLinks:input_type -> dutyplan.v1.ListLinksRequest
-	53,  // 70: dutyplan.v1.OrgService.CreateLink:input_type -> dutyplan.v1.CreateLinkRequest
-	55,  // 71: dutyplan.v1.OrgService.DeleteLink:input_type -> dutyplan.v1.DeleteLinkRequest
-	57,  // 72: dutyplan.v1.SetupService.ListTasks:input_type -> dutyplan.v1.ListTasksRequest
-	59,  // 73: dutyplan.v1.SetupService.CreateTask:input_type -> dutyplan.v1.CreateTaskRequest
-	61,  // 74: dutyplan.v1.SetupService.UpdateTask:input_type -> dutyplan.v1.UpdateTaskRequest
-	63,  // 75: dutyplan.v1.SetupService.DeleteTask:input_type -> dutyplan.v1.DeleteTaskRequest
-	65,  // 76: dutyplan.v1.SetupService.MoveTask:input_type -> dutyplan.v1.MoveTaskRequest
-	67,  // 77: dutyplan.v1.SetupService.ListCombinations:input_type -> dutyplan.v1.ListCombinationsRequest
-	69,  // 78: dutyplan.v1.SetupService.SetCombination:input_type -> dutyplan.v1.SetCombinationRequest
-	71,  // 79: dutyplan.v1.SetupService.SetTaskCombinations:input_type -> dutyplan.v1.SetTaskCombinationsRequest
-	73,  // 80: dutyplan.v1.SetupService.ListPeople:input_type -> dutyplan.v1.ListPeopleRequest
-	75,  // 81: dutyplan.v1.SetupService.CreatePerson:input_type -> dutyplan.v1.CreatePersonRequest
-	77,  // 82: dutyplan.v1.SetupService.UpdatePerson:input_type -> dutyplan.v1.UpdatePersonRequest
-	79,  // 83: dutyplan.v1.SetupService.MovePerson:input_type -> dutyplan.v1.MovePersonRequest
-	81,  // 84: dutyplan.v1.SetupService.ListSections:input_type -> dutyplan.v1.ListSectionsRequest
-	83,  // 85: dutyplan.v1.SetupService.CreateSection:input_type -> dutyplan.v1.CreateSectionRequest
-	85,  // 86: dutyplan.v1.SetupService.RenameSection:input_type -> dutyplan.v1.RenameSectionRequest
-	87,  // 87: dutyplan.v1.SetupService.MoveSection:input_type -> dutyplan.v1.MoveSectionRequest
-	89,  // 88: dutyplan.v1.SetupService.DeleteSection:input_type -> dutyplan.v1.DeleteSectionRequest
-	91,  // 89: dutyplan.v1.SetupService.ListTaskSections:input_type -> dutyplan.v1.ListTaskSectionsRequest
-	93,  // 90: dutyplan.v1.SetupService.CreateTaskSection:input_type -> dutyplan.v1.CreateTaskSectionRequest
-	95,  // 91: dutyplan.v1.SetupService.RenameTaskSection:input_type -> dutyplan.v1.RenameTaskSectionRequest
-	97,  // 92: dutyplan.v1.SetupService.MoveTaskSection:input_type -> dutyplan.v1.MoveTaskSectionRequest
-	99,  // 93: dutyplan.v1.SetupService.DeleteTaskSection:input_type -> dutyplan.v1.DeleteTaskSectionRequest
-	101, // 94: dutyplan.v1.PlanService.ListPlans:input_type -> dutyplan.v1.ListPlansRequest
-	103, // 95: dutyplan.v1.PlanService.CreatePlan:input_type -> dutyplan.v1.CreatePlanRequest
-	105, // 96: dutyplan.v1.PlanService.DuplicatePlan:input_type -> dutyplan.v1.DuplicatePlanRequest
-	107, // 97: dutyplan.v1.PlanService.GetPlan:input_type -> dutyplan.v1.GetPlanRequest
-	109, // 98: dutyplan.v1.PlanService.RenamePlan:input_type -> dutyplan.v1.RenamePlanRequest
-	111, // 99: dutyplan.v1.PlanService.DeletePlan:input_type -> dutyplan.v1.DeletePlanRequest
-	113, // 100: dutyplan.v1.PlanService.ListEvents:input_type -> dutyplan.v1.ListEventsRequest
-	115, // 101: dutyplan.v1.PlanService.AddEvents:input_type -> dutyplan.v1.AddEventsRequest
-	117, // 102: dutyplan.v1.PlanService.CopyEvent:input_type -> dutyplan.v1.CopyEventRequest
-	119, // 103: dutyplan.v1.PlanService.UpdateEvent:input_type -> dutyplan.v1.UpdateEventRequest
-	121, // 104: dutyplan.v1.PlanService.DeleteEvent:input_type -> dutyplan.v1.DeleteEventRequest
-	123, // 105: dutyplan.v1.PlanService.ListPlaces:input_type -> dutyplan.v1.ListPlacesRequest
-	125, // 106: dutyplan.v1.PlanService.SetPlaces:input_type -> dutyplan.v1.SetPlacesRequest
-	127, // 107: dutyplan.v1.PlanService.ResetPlaces:input_type -> dutyplan.v1.ResetPlacesRequest
-	129, // 108: dutyplan.v1.PlanService.SetPlacesMany:input_type -> dutyplan.v1.SetPlacesManyRequest
-	131, // 109: dutyplan.v1.PlanService.ListFields:input_type -> dutyplan.v1.ListFieldsRequest
-	133, // 110: dutyplan.v1.PlanService.AddField:input_type -> dutyplan.v1.AddFieldRequest
-	135, // 111: dutyplan.v1.PlanService.RenameField:input_type -> dutyplan.v1.RenameFieldRequest
-	137, // 112: dutyplan.v1.PlanService.MoveField:input_type -> dutyplan.v1.MoveFieldRequest
-	139, // 113: dutyplan.v1.PlanService.FreezeField:input_type -> dutyplan.v1.FreezeFieldRequest
-	141, // 114: dutyplan.v1.PlanService.DeleteField:input_type -> dutyplan.v1.DeleteFieldRequest
-	143, // 115: dutyplan.v1.PlanService.SetFieldValue:input_type -> dutyplan.v1.SetFieldValueRequest
-	145, // 116: dutyplan.v1.PlanService.ListAnswers:input_type -> dutyplan.v1.ListAnswersRequest
-	149, // 117: dutyplan.v1.PlanService.SetPersonTask:input_type -> dutyplan.v1.SetPersonTaskRequest
-	151, // 118: dutyplan.v1.PlanService.RemovePersonTask:input_type -> dutyplan.v1.RemovePersonTaskRequest
-	147, // 119: dutyplan.v1.PlanService.SetAvailability:input_type -> dutyplan.v1.SetAvailabilityRequest
-	153, // 120: dutyplan.v1.PlanService.SetNote:input_type -> dutyplan.v1.SetNoteRequest
-	155, // 121: dutyplan.v1.PlanService.SetAnswers:input_type -> dutyplan.v1.SetAnswersRequest
-	157, // 122: dutyplan.v1.DraftService.ListCells:input_type -> dutyplan.v1.ListCellsRequest
-	159, // 123: dutyplan.v1.DraftService.AddCell:input_type -> dutyplan.v1.AddCellRequest
-	161, // 124: dutyplan.v1.DraftService.DeleteCell:input_type -> dutyplan.v1.DeleteCellRequest
-	163, // 125: dutyplan.v1.DraftService.ListPools:input_type -> dutyplan.v1.ListPoolsRequest
-	165, // 126: dutyplan.v1.DraftService.SetPool:input_type -> dutyplan.v1.SetPoolRequest
-	167, // 127: dutyplan.v1.DraftService.SetLocks:input_type -> dutyplan.v1.SetLocksRequest
-	169, // 128: dutyplan.v1.DraftService.SetDraftAside:input_type -> dutyplan.v1.SetDraftAsideRequest
-	171, // 129: dutyplan.v1.DraftService.ClearDraftAside:input_type -> dutyplan.v1.ClearDraftAsideRequest
-	173, // 130: dutyplan.v1.DraftService.GetWeights:input_type -> dutyplan.v1.GetWeightsRequest
-	175, // 131: dutyplan.v1.DraftService.SetWeights:input_type -> dutyplan.v1.SetWeightsRequest
-	177, // 132: dutyplan.v1.DraftService.StartRun:input_type -> dutyplan.v1.StartRunRequest
-	179, // 133: dutyplan.v1.DraftService.ListRuns:input_type -> dutyplan.v1.ListRunsRequest
-	181, // 134: dutyplan.v1.DraftService.GetRun:input_type -> dutyplan.v1.GetRunRequest
-	183, // 135: dutyplan.v1.DraftService.PinRun:input_type -> dutyplan.v1.PinRunRequest
-	185, // 136: dutyplan.v1.DraftService.UnpinRun:input_type -> dutyplan.v1.UnpinRunRequest
-	32,  // 137: dutyplan.v1.AccountService.Health:output_type -> dutyplan.v1.HealthResponse
-	34,  // 138: dutyplan.v1.AccountService.Me:output_type -> dutyplan.v1.MeResponse
-	36,  // 139: dutyplan.v1.AccountService.ListOrgs:output_type -> dutyplan.v1.ListOrgsResponse
-	38,  // 140: dutyplan.v1.AccountService.CreateOrg:output_type -> dutyplan.v1.CreateOrgResponse
-	40,  // 141: dutyplan.v1.OrgService.GetOrg:output_type -> dutyplan.v1.GetOrgResponse
-	42,  // 142: dutyplan.v1.OrgService.RenameOrg:output_type -> dutyplan.v1.RenameOrgResponse
-	44,  // 143: dutyplan.v1.OrgService.DeleteOrg:output_type -> dutyplan.v1.DeleteOrgResponse
-	46,  // 144: dutyplan.v1.OrgService.ListMembers:output_type -> dutyplan.v1.ListMembersResponse
-	48,  // 145: dutyplan.v1.OrgService.SetMemberRole:output_type -> dutyplan.v1.SetMemberRoleResponse
-	50,  // 146: dutyplan.v1.OrgService.RemoveMember:output_type -> dutyplan.v1.RemoveMemberResponse
-	52,  // 147: dutyplan.v1.OrgService.ListLinks:output_type -> dutyplan.v1.ListLinksResponse
-	54,  // 148: dutyplan.v1.OrgService.CreateLink:output_type -> dutyplan.v1.CreateLinkResponse
-	56,  // 149: dutyplan.v1.OrgService.DeleteLink:output_type -> dutyplan.v1.DeleteLinkResponse
-	58,  // 150: dutyplan.v1.SetupService.ListTasks:output_type -> dutyplan.v1.ListTasksResponse
-	60,  // 151: dutyplan.v1.SetupService.CreateTask:output_type -> dutyplan.v1.CreateTaskResponse
-	62,  // 152: dutyplan.v1.SetupService.UpdateTask:output_type -> dutyplan.v1.UpdateTaskResponse
-	64,  // 153: dutyplan.v1.SetupService.DeleteTask:output_type -> dutyplan.v1.DeleteTaskResponse
-	66,  // 154: dutyplan.v1.SetupService.MoveTask:output_type -> dutyplan.v1.MoveTaskResponse
-	68,  // 155: dutyplan.v1.SetupService.ListCombinations:output_type -> dutyplan.v1.ListCombinationsResponse
-	70,  // 156: dutyplan.v1.SetupService.SetCombination:output_type -> dutyplan.v1.SetCombinationResponse
-	72,  // 157: dutyplan.v1.SetupService.SetTaskCombinations:output_type -> dutyplan.v1.SetTaskCombinationsResponse
-	74,  // 158: dutyplan.v1.SetupService.ListPeople:output_type -> dutyplan.v1.ListPeopleResponse
-	76,  // 159: dutyplan.v1.SetupService.CreatePerson:output_type -> dutyplan.v1.CreatePersonResponse
-	78,  // 160: dutyplan.v1.SetupService.UpdatePerson:output_type -> dutyplan.v1.UpdatePersonResponse
-	80,  // 161: dutyplan.v1.SetupService.MovePerson:output_type -> dutyplan.v1.MovePersonResponse
-	82,  // 162: dutyplan.v1.SetupService.ListSections:output_type -> dutyplan.v1.ListSectionsResponse
-	84,  // 163: dutyplan.v1.SetupService.CreateSection:output_type -> dutyplan.v1.CreateSectionResponse
-	86,  // 164: dutyplan.v1.SetupService.RenameSection:output_type -> dutyplan.v1.RenameSectionResponse
-	88,  // 165: dutyplan.v1.SetupService.MoveSection:output_type -> dutyplan.v1.MoveSectionResponse
-	90,  // 166: dutyplan.v1.SetupService.DeleteSection:output_type -> dutyplan.v1.DeleteSectionResponse
-	92,  // 167: dutyplan.v1.SetupService.ListTaskSections:output_type -> dutyplan.v1.ListTaskSectionsResponse
-	94,  // 168: dutyplan.v1.SetupService.CreateTaskSection:output_type -> dutyplan.v1.CreateTaskSectionResponse
-	96,  // 169: dutyplan.v1.SetupService.RenameTaskSection:output_type -> dutyplan.v1.RenameTaskSectionResponse
-	98,  // 170: dutyplan.v1.SetupService.MoveTaskSection:output_type -> dutyplan.v1.MoveTaskSectionResponse
-	100, // 171: dutyplan.v1.SetupService.DeleteTaskSection:output_type -> dutyplan.v1.DeleteTaskSectionResponse
-	102, // 172: dutyplan.v1.PlanService.ListPlans:output_type -> dutyplan.v1.ListPlansResponse
-	104, // 173: dutyplan.v1.PlanService.CreatePlan:output_type -> dutyplan.v1.CreatePlanResponse
-	106, // 174: dutyplan.v1.PlanService.DuplicatePlan:output_type -> dutyplan.v1.DuplicatePlanResponse
-	108, // 175: dutyplan.v1.PlanService.GetPlan:output_type -> dutyplan.v1.GetPlanResponse
-	110, // 176: dutyplan.v1.PlanService.RenamePlan:output_type -> dutyplan.v1.RenamePlanResponse
-	112, // 177: dutyplan.v1.PlanService.DeletePlan:output_type -> dutyplan.v1.DeletePlanResponse
-	114, // 178: dutyplan.v1.PlanService.ListEvents:output_type -> dutyplan.v1.ListEventsResponse
-	116, // 179: dutyplan.v1.PlanService.AddEvents:output_type -> dutyplan.v1.AddEventsResponse
-	118, // 180: dutyplan.v1.PlanService.CopyEvent:output_type -> dutyplan.v1.CopyEventResponse
-	120, // 181: dutyplan.v1.PlanService.UpdateEvent:output_type -> dutyplan.v1.UpdateEventResponse
-	122, // 182: dutyplan.v1.PlanService.DeleteEvent:output_type -> dutyplan.v1.DeleteEventResponse
-	124, // 183: dutyplan.v1.PlanService.ListPlaces:output_type -> dutyplan.v1.ListPlacesResponse
-	126, // 184: dutyplan.v1.PlanService.SetPlaces:output_type -> dutyplan.v1.SetPlacesResponse
-	128, // 185: dutyplan.v1.PlanService.ResetPlaces:output_type -> dutyplan.v1.ResetPlacesResponse
-	130, // 186: dutyplan.v1.PlanService.SetPlacesMany:output_type -> dutyplan.v1.SetPlacesManyResponse
-	132, // 187: dutyplan.v1.PlanService.ListFields:output_type -> dutyplan.v1.ListFieldsResponse
-	134, // 188: dutyplan.v1.PlanService.AddField:output_type -> dutyplan.v1.AddFieldResponse
-	136, // 189: dutyplan.v1.PlanService.RenameField:output_type -> dutyplan.v1.RenameFieldResponse
-	138, // 190: dutyplan.v1.PlanService.MoveField:output_type -> dutyplan.v1.MoveFieldResponse
-	140, // 191: dutyplan.v1.PlanService.FreezeField:output_type -> dutyplan.v1.FreezeFieldResponse
-	142, // 192: dutyplan.v1.PlanService.DeleteField:output_type -> dutyplan.v1.DeleteFieldResponse
-	144, // 193: dutyplan.v1.PlanService.SetFieldValue:output_type -> dutyplan.v1.SetFieldValueResponse
-	146, // 194: dutyplan.v1.PlanService.ListAnswers:output_type -> dutyplan.v1.ListAnswersResponse
-	150, // 195: dutyplan.v1.PlanService.SetPersonTask:output_type -> dutyplan.v1.SetPersonTaskResponse
-	152, // 196: dutyplan.v1.PlanService.RemovePersonTask:output_type -> dutyplan.v1.RemovePersonTaskResponse
-	148, // 197: dutyplan.v1.PlanService.SetAvailability:output_type -> dutyplan.v1.SetAvailabilityResponse
-	154, // 198: dutyplan.v1.PlanService.SetNote:output_type -> dutyplan.v1.SetNoteResponse
-	156, // 199: dutyplan.v1.PlanService.SetAnswers:output_type -> dutyplan.v1.SetAnswersResponse
-	158, // 200: dutyplan.v1.DraftService.ListCells:output_type -> dutyplan.v1.ListCellsResponse
-	160, // 201: dutyplan.v1.DraftService.AddCell:output_type -> dutyplan.v1.AddCellResponse
-	162, // 202: dutyplan.v1.DraftService.DeleteCell:output_type -> dutyplan.v1.DeleteCellResponse
-	164, // 203: dutyplan.v1.DraftService.ListPools:output_type -> dutyplan.v1.ListPoolsResponse
-	166, // 204: dutyplan.v1.DraftService.SetPool:output_type -> dutyplan.v1.SetPoolResponse
-	168, // 205: dutyplan.v1.DraftService.SetLocks:output_type -> dutyplan.v1.SetLocksResponse
-	170, // 206: dutyplan.v1.DraftService.SetDraftAside:output_type -> dutyplan.v1.SetDraftAsideResponse
-	172, // 207: dutyplan.v1.DraftService.ClearDraftAside:output_type -> dutyplan.v1.ClearDraftAsideResponse
-	174, // 208: dutyplan.v1.DraftService.GetWeights:output_type -> dutyplan.v1.GetWeightsResponse
-	176, // 209: dutyplan.v1.DraftService.SetWeights:output_type -> dutyplan.v1.SetWeightsResponse
-	178, // 210: dutyplan.v1.DraftService.StartRun:output_type -> dutyplan.v1.StartRunResponse
-	180, // 211: dutyplan.v1.DraftService.ListRuns:output_type -> dutyplan.v1.ListRunsResponse
-	182, // 212: dutyplan.v1.DraftService.GetRun:output_type -> dutyplan.v1.GetRunResponse
-	184, // 213: dutyplan.v1.DraftService.PinRun:output_type -> dutyplan.v1.PinRunResponse
-	186, // 214: dutyplan.v1.DraftService.UnpinRun:output_type -> dutyplan.v1.UnpinRunResponse
-	137, // [137:215] is the sub-list for method output_type
-	59,  // [59:137] is the sub-list for method input_type
-	59,  // [59:59] is the sub-list for extension type_name
-	59,  // [59:59] is the sub-list for extension extendee
-	0,   // [0:59] is the sub-list for field type_name
+	113, // 28: dutyplan.v1.GetPlanFileResponse.file:type_name -> dutyplan.v1.PlanFile
+	113, // 29: dutyplan.v1.ImportPlanRequest.file:type_name -> dutyplan.v1.PlanFile
+	2,   // 30: dutyplan.v1.ImportPlanResponse.plan:type_name -> dutyplan.v1.Plan
+	113, // 31: dutyplan.v1.RestorePlanRequest.file:type_name -> dutyplan.v1.PlanFile
+	194, // 32: dutyplan.v1.PlanFile.weights:type_name -> dutyplan.v1.PlanFile.WeightsEntry
+	195, // 33: dutyplan.v1.PlanFile.person_sections:type_name -> dutyplan.v1.PlanFile.Section
+	196, // 34: dutyplan.v1.PlanFile.people:type_name -> dutyplan.v1.PlanFile.Person
+	195, // 35: dutyplan.v1.PlanFile.task_sections:type_name -> dutyplan.v1.PlanFile.Section
+	198, // 36: dutyplan.v1.PlanFile.tasks:type_name -> dutyplan.v1.PlanFile.Task
+	199, // 37: dutyplan.v1.PlanFile.combinations:type_name -> dutyplan.v1.PlanFile.Combination
+	200, // 38: dutyplan.v1.PlanFile.fields:type_name -> dutyplan.v1.PlanFile.Field
+	201, // 39: dutyplan.v1.PlanFile.events:type_name -> dutyplan.v1.PlanFile.Event
+	2,   // 40: dutyplan.v1.GetPlanResponse.plan:type_name -> dutyplan.v1.Plan
+	2,   // 41: dutyplan.v1.RenamePlanResponse.plan:type_name -> dutyplan.v1.Plan
+	10,  // 42: dutyplan.v1.ListEventsResponse.events:type_name -> dutyplan.v1.Event
+	10,  // 43: dutyplan.v1.AddEventsResponse.events:type_name -> dutyplan.v1.Event
+	10,  // 44: dutyplan.v1.CopyEventResponse.events:type_name -> dutyplan.v1.Event
+	10,  // 45: dutyplan.v1.UpdateEventResponse.event:type_name -> dutyplan.v1.Event
+	11,  // 46: dutyplan.v1.ListPlacesResponse.places:type_name -> dutyplan.v1.EventPlaces
+	20,  // 47: dutyplan.v1.SetPlacesManyRequest.places:type_name -> dutyplan.v1.Places
+	12,  // 48: dutyplan.v1.ListFieldsResponse.fields:type_name -> dutyplan.v1.PlanField
+	13,  // 49: dutyplan.v1.ListFieldsResponse.values:type_name -> dutyplan.v1.FieldValue
+	12,  // 50: dutyplan.v1.AddFieldResponse.field:type_name -> dutyplan.v1.PlanField
+	12,  // 51: dutyplan.v1.RenameFieldResponse.field:type_name -> dutyplan.v1.PlanField
+	14,  // 52: dutyplan.v1.ListAnswersResponse.events:type_name -> dutyplan.v1.EventAnswer
+	15,  // 53: dutyplan.v1.ListAnswersResponse.tasks:type_name -> dutyplan.v1.TaskAnswer
+	16,  // 54: dutyplan.v1.ListAnswersResponse.notes:type_name -> dutyplan.v1.AnswerNote
+	207, // 55: dutyplan.v1.SetAvailabilityRequest.levels:type_name -> dutyplan.v1.SetAvailabilityRequest.LevelsEntry
+	19,  // 56: dutyplan.v1.SetAnswersRequest.answers:type_name -> dutyplan.v1.Answer
+	17,  // 57: dutyplan.v1.ListCellsResponse.cells:type_name -> dutyplan.v1.ManualCell
+	17,  // 58: dutyplan.v1.AddCellResponse.cell:type_name -> dutyplan.v1.ManualCell
+	18,  // 59: dutyplan.v1.ListPoolsResponse.pools:type_name -> dutyplan.v1.Pool
+	21,  // 60: dutyplan.v1.SetLocksRequest.locks:type_name -> dutyplan.v1.Lock
+	22,  // 61: dutyplan.v1.GetWeightsResponse.specs:type_name -> dutyplan.v1.WeightSpec
+	208, // 62: dutyplan.v1.GetWeightsResponse.values:type_name -> google.protobuf.Struct
+	208, // 63: dutyplan.v1.SetWeightsRequest.values:type_name -> google.protobuf.Struct
+	22,  // 64: dutyplan.v1.SetWeightsResponse.specs:type_name -> dutyplan.v1.WeightSpec
+	208, // 65: dutyplan.v1.SetWeightsResponse.values:type_name -> google.protobuf.Struct
+	23,  // 66: dutyplan.v1.ListRunsResponse.runs:type_name -> dutyplan.v1.Run
+	24,  // 67: dutyplan.v1.GetRunResponse.run:type_name -> dutyplan.v1.RunInfo
+	25,  // 68: dutyplan.v1.GetRunResponse.tasks:type_name -> dutyplan.v1.SnapTask
+	29,  // 69: dutyplan.v1.GetRunResponse.events:type_name -> dutyplan.v1.EventRow
+	30,  // 70: dutyplan.v1.GetRunResponse.load:type_name -> dutyplan.v1.LoadRow
+	197, // 71: dutyplan.v1.PlanFile.Person.tasks:type_name -> dutyplan.v1.PlanFile.Level
+	202, // 72: dutyplan.v1.PlanFile.Event.details:type_name -> dutyplan.v1.PlanFile.Detail
+	203, // 73: dutyplan.v1.PlanFile.Event.places:type_name -> dutyplan.v1.PlanFile.Place
+	204, // 74: dutyplan.v1.PlanFile.Event.cells:type_name -> dutyplan.v1.PlanFile.Cell
+	205, // 75: dutyplan.v1.PlanFile.Event.selections:type_name -> dutyplan.v1.PlanFile.Selection
+	206, // 76: dutyplan.v1.PlanFile.Event.answers:type_name -> dutyplan.v1.PlanFile.Answer
+	31,  // 77: dutyplan.v1.AccountService.Health:input_type -> dutyplan.v1.HealthRequest
+	33,  // 78: dutyplan.v1.AccountService.Me:input_type -> dutyplan.v1.MeRequest
+	35,  // 79: dutyplan.v1.AccountService.ListOrgs:input_type -> dutyplan.v1.ListOrgsRequest
+	37,  // 80: dutyplan.v1.AccountService.CreateOrg:input_type -> dutyplan.v1.CreateOrgRequest
+	39,  // 81: dutyplan.v1.OrgService.GetOrg:input_type -> dutyplan.v1.GetOrgRequest
+	41,  // 82: dutyplan.v1.OrgService.RenameOrg:input_type -> dutyplan.v1.RenameOrgRequest
+	43,  // 83: dutyplan.v1.OrgService.DeleteOrg:input_type -> dutyplan.v1.DeleteOrgRequest
+	45,  // 84: dutyplan.v1.OrgService.ListMembers:input_type -> dutyplan.v1.ListMembersRequest
+	47,  // 85: dutyplan.v1.OrgService.SetMemberRole:input_type -> dutyplan.v1.SetMemberRoleRequest
+	49,  // 86: dutyplan.v1.OrgService.RemoveMember:input_type -> dutyplan.v1.RemoveMemberRequest
+	51,  // 87: dutyplan.v1.OrgService.ListLinks:input_type -> dutyplan.v1.ListLinksRequest
+	53,  // 88: dutyplan.v1.OrgService.CreateLink:input_type -> dutyplan.v1.CreateLinkRequest
+	55,  // 89: dutyplan.v1.OrgService.DeleteLink:input_type -> dutyplan.v1.DeleteLinkRequest
+	57,  // 90: dutyplan.v1.SetupService.ListTasks:input_type -> dutyplan.v1.ListTasksRequest
+	59,  // 91: dutyplan.v1.SetupService.CreateTask:input_type -> dutyplan.v1.CreateTaskRequest
+	61,  // 92: dutyplan.v1.SetupService.UpdateTask:input_type -> dutyplan.v1.UpdateTaskRequest
+	63,  // 93: dutyplan.v1.SetupService.DeleteTask:input_type -> dutyplan.v1.DeleteTaskRequest
+	65,  // 94: dutyplan.v1.SetupService.MoveTask:input_type -> dutyplan.v1.MoveTaskRequest
+	67,  // 95: dutyplan.v1.SetupService.ListCombinations:input_type -> dutyplan.v1.ListCombinationsRequest
+	69,  // 96: dutyplan.v1.SetupService.SetCombination:input_type -> dutyplan.v1.SetCombinationRequest
+	71,  // 97: dutyplan.v1.SetupService.SetTaskCombinations:input_type -> dutyplan.v1.SetTaskCombinationsRequest
+	73,  // 98: dutyplan.v1.SetupService.ListPeople:input_type -> dutyplan.v1.ListPeopleRequest
+	75,  // 99: dutyplan.v1.SetupService.CreatePerson:input_type -> dutyplan.v1.CreatePersonRequest
+	77,  // 100: dutyplan.v1.SetupService.UpdatePerson:input_type -> dutyplan.v1.UpdatePersonRequest
+	79,  // 101: dutyplan.v1.SetupService.MovePerson:input_type -> dutyplan.v1.MovePersonRequest
+	81,  // 102: dutyplan.v1.SetupService.ListSections:input_type -> dutyplan.v1.ListSectionsRequest
+	83,  // 103: dutyplan.v1.SetupService.CreateSection:input_type -> dutyplan.v1.CreateSectionRequest
+	85,  // 104: dutyplan.v1.SetupService.RenameSection:input_type -> dutyplan.v1.RenameSectionRequest
+	87,  // 105: dutyplan.v1.SetupService.MoveSection:input_type -> dutyplan.v1.MoveSectionRequest
+	89,  // 106: dutyplan.v1.SetupService.DeleteSection:input_type -> dutyplan.v1.DeleteSectionRequest
+	91,  // 107: dutyplan.v1.SetupService.ListTaskSections:input_type -> dutyplan.v1.ListTaskSectionsRequest
+	93,  // 108: dutyplan.v1.SetupService.CreateTaskSection:input_type -> dutyplan.v1.CreateTaskSectionRequest
+	95,  // 109: dutyplan.v1.SetupService.RenameTaskSection:input_type -> dutyplan.v1.RenameTaskSectionRequest
+	97,  // 110: dutyplan.v1.SetupService.MoveTaskSection:input_type -> dutyplan.v1.MoveTaskSectionRequest
+	99,  // 111: dutyplan.v1.SetupService.DeleteTaskSection:input_type -> dutyplan.v1.DeleteTaskSectionRequest
+	101, // 112: dutyplan.v1.PlanService.ListPlans:input_type -> dutyplan.v1.ListPlansRequest
+	103, // 113: dutyplan.v1.PlanService.CreatePlan:input_type -> dutyplan.v1.CreatePlanRequest
+	105, // 114: dutyplan.v1.PlanService.DuplicatePlan:input_type -> dutyplan.v1.DuplicatePlanRequest
+	107, // 115: dutyplan.v1.PlanService.GetPlanFile:input_type -> dutyplan.v1.GetPlanFileRequest
+	109, // 116: dutyplan.v1.PlanService.ImportPlan:input_type -> dutyplan.v1.ImportPlanRequest
+	111, // 117: dutyplan.v1.PlanService.RestorePlan:input_type -> dutyplan.v1.RestorePlanRequest
+	114, // 118: dutyplan.v1.PlanService.GetPlan:input_type -> dutyplan.v1.GetPlanRequest
+	116, // 119: dutyplan.v1.PlanService.RenamePlan:input_type -> dutyplan.v1.RenamePlanRequest
+	118, // 120: dutyplan.v1.PlanService.DeletePlan:input_type -> dutyplan.v1.DeletePlanRequest
+	120, // 121: dutyplan.v1.PlanService.ListEvents:input_type -> dutyplan.v1.ListEventsRequest
+	122, // 122: dutyplan.v1.PlanService.AddEvents:input_type -> dutyplan.v1.AddEventsRequest
+	124, // 123: dutyplan.v1.PlanService.CopyEvent:input_type -> dutyplan.v1.CopyEventRequest
+	126, // 124: dutyplan.v1.PlanService.UpdateEvent:input_type -> dutyplan.v1.UpdateEventRequest
+	128, // 125: dutyplan.v1.PlanService.DeleteEvent:input_type -> dutyplan.v1.DeleteEventRequest
+	130, // 126: dutyplan.v1.PlanService.ListPlaces:input_type -> dutyplan.v1.ListPlacesRequest
+	132, // 127: dutyplan.v1.PlanService.SetPlaces:input_type -> dutyplan.v1.SetPlacesRequest
+	134, // 128: dutyplan.v1.PlanService.ResetPlaces:input_type -> dutyplan.v1.ResetPlacesRequest
+	136, // 129: dutyplan.v1.PlanService.SetPlacesMany:input_type -> dutyplan.v1.SetPlacesManyRequest
+	138, // 130: dutyplan.v1.PlanService.ListFields:input_type -> dutyplan.v1.ListFieldsRequest
+	140, // 131: dutyplan.v1.PlanService.AddField:input_type -> dutyplan.v1.AddFieldRequest
+	142, // 132: dutyplan.v1.PlanService.RenameField:input_type -> dutyplan.v1.RenameFieldRequest
+	144, // 133: dutyplan.v1.PlanService.MoveField:input_type -> dutyplan.v1.MoveFieldRequest
+	146, // 134: dutyplan.v1.PlanService.FreezeField:input_type -> dutyplan.v1.FreezeFieldRequest
+	148, // 135: dutyplan.v1.PlanService.DeleteField:input_type -> dutyplan.v1.DeleteFieldRequest
+	150, // 136: dutyplan.v1.PlanService.SetFieldValue:input_type -> dutyplan.v1.SetFieldValueRequest
+	152, // 137: dutyplan.v1.PlanService.ListAnswers:input_type -> dutyplan.v1.ListAnswersRequest
+	156, // 138: dutyplan.v1.PlanService.SetPersonTask:input_type -> dutyplan.v1.SetPersonTaskRequest
+	158, // 139: dutyplan.v1.PlanService.RemovePersonTask:input_type -> dutyplan.v1.RemovePersonTaskRequest
+	154, // 140: dutyplan.v1.PlanService.SetAvailability:input_type -> dutyplan.v1.SetAvailabilityRequest
+	160, // 141: dutyplan.v1.PlanService.SetNote:input_type -> dutyplan.v1.SetNoteRequest
+	162, // 142: dutyplan.v1.PlanService.SetAnswers:input_type -> dutyplan.v1.SetAnswersRequest
+	164, // 143: dutyplan.v1.DraftService.ListCells:input_type -> dutyplan.v1.ListCellsRequest
+	166, // 144: dutyplan.v1.DraftService.AddCell:input_type -> dutyplan.v1.AddCellRequest
+	168, // 145: dutyplan.v1.DraftService.DeleteCell:input_type -> dutyplan.v1.DeleteCellRequest
+	170, // 146: dutyplan.v1.DraftService.ListPools:input_type -> dutyplan.v1.ListPoolsRequest
+	172, // 147: dutyplan.v1.DraftService.SetPool:input_type -> dutyplan.v1.SetPoolRequest
+	174, // 148: dutyplan.v1.DraftService.SetLocks:input_type -> dutyplan.v1.SetLocksRequest
+	176, // 149: dutyplan.v1.DraftService.SetDraftAside:input_type -> dutyplan.v1.SetDraftAsideRequest
+	178, // 150: dutyplan.v1.DraftService.ClearDraftAside:input_type -> dutyplan.v1.ClearDraftAsideRequest
+	180, // 151: dutyplan.v1.DraftService.GetWeights:input_type -> dutyplan.v1.GetWeightsRequest
+	182, // 152: dutyplan.v1.DraftService.SetWeights:input_type -> dutyplan.v1.SetWeightsRequest
+	184, // 153: dutyplan.v1.DraftService.StartRun:input_type -> dutyplan.v1.StartRunRequest
+	186, // 154: dutyplan.v1.DraftService.ListRuns:input_type -> dutyplan.v1.ListRunsRequest
+	188, // 155: dutyplan.v1.DraftService.GetRun:input_type -> dutyplan.v1.GetRunRequest
+	190, // 156: dutyplan.v1.DraftService.PinRun:input_type -> dutyplan.v1.PinRunRequest
+	192, // 157: dutyplan.v1.DraftService.UnpinRun:input_type -> dutyplan.v1.UnpinRunRequest
+	32,  // 158: dutyplan.v1.AccountService.Health:output_type -> dutyplan.v1.HealthResponse
+	34,  // 159: dutyplan.v1.AccountService.Me:output_type -> dutyplan.v1.MeResponse
+	36,  // 160: dutyplan.v1.AccountService.ListOrgs:output_type -> dutyplan.v1.ListOrgsResponse
+	38,  // 161: dutyplan.v1.AccountService.CreateOrg:output_type -> dutyplan.v1.CreateOrgResponse
+	40,  // 162: dutyplan.v1.OrgService.GetOrg:output_type -> dutyplan.v1.GetOrgResponse
+	42,  // 163: dutyplan.v1.OrgService.RenameOrg:output_type -> dutyplan.v1.RenameOrgResponse
+	44,  // 164: dutyplan.v1.OrgService.DeleteOrg:output_type -> dutyplan.v1.DeleteOrgResponse
+	46,  // 165: dutyplan.v1.OrgService.ListMembers:output_type -> dutyplan.v1.ListMembersResponse
+	48,  // 166: dutyplan.v1.OrgService.SetMemberRole:output_type -> dutyplan.v1.SetMemberRoleResponse
+	50,  // 167: dutyplan.v1.OrgService.RemoveMember:output_type -> dutyplan.v1.RemoveMemberResponse
+	52,  // 168: dutyplan.v1.OrgService.ListLinks:output_type -> dutyplan.v1.ListLinksResponse
+	54,  // 169: dutyplan.v1.OrgService.CreateLink:output_type -> dutyplan.v1.CreateLinkResponse
+	56,  // 170: dutyplan.v1.OrgService.DeleteLink:output_type -> dutyplan.v1.DeleteLinkResponse
+	58,  // 171: dutyplan.v1.SetupService.ListTasks:output_type -> dutyplan.v1.ListTasksResponse
+	60,  // 172: dutyplan.v1.SetupService.CreateTask:output_type -> dutyplan.v1.CreateTaskResponse
+	62,  // 173: dutyplan.v1.SetupService.UpdateTask:output_type -> dutyplan.v1.UpdateTaskResponse
+	64,  // 174: dutyplan.v1.SetupService.DeleteTask:output_type -> dutyplan.v1.DeleteTaskResponse
+	66,  // 175: dutyplan.v1.SetupService.MoveTask:output_type -> dutyplan.v1.MoveTaskResponse
+	68,  // 176: dutyplan.v1.SetupService.ListCombinations:output_type -> dutyplan.v1.ListCombinationsResponse
+	70,  // 177: dutyplan.v1.SetupService.SetCombination:output_type -> dutyplan.v1.SetCombinationResponse
+	72,  // 178: dutyplan.v1.SetupService.SetTaskCombinations:output_type -> dutyplan.v1.SetTaskCombinationsResponse
+	74,  // 179: dutyplan.v1.SetupService.ListPeople:output_type -> dutyplan.v1.ListPeopleResponse
+	76,  // 180: dutyplan.v1.SetupService.CreatePerson:output_type -> dutyplan.v1.CreatePersonResponse
+	78,  // 181: dutyplan.v1.SetupService.UpdatePerson:output_type -> dutyplan.v1.UpdatePersonResponse
+	80,  // 182: dutyplan.v1.SetupService.MovePerson:output_type -> dutyplan.v1.MovePersonResponse
+	82,  // 183: dutyplan.v1.SetupService.ListSections:output_type -> dutyplan.v1.ListSectionsResponse
+	84,  // 184: dutyplan.v1.SetupService.CreateSection:output_type -> dutyplan.v1.CreateSectionResponse
+	86,  // 185: dutyplan.v1.SetupService.RenameSection:output_type -> dutyplan.v1.RenameSectionResponse
+	88,  // 186: dutyplan.v1.SetupService.MoveSection:output_type -> dutyplan.v1.MoveSectionResponse
+	90,  // 187: dutyplan.v1.SetupService.DeleteSection:output_type -> dutyplan.v1.DeleteSectionResponse
+	92,  // 188: dutyplan.v1.SetupService.ListTaskSections:output_type -> dutyplan.v1.ListTaskSectionsResponse
+	94,  // 189: dutyplan.v1.SetupService.CreateTaskSection:output_type -> dutyplan.v1.CreateTaskSectionResponse
+	96,  // 190: dutyplan.v1.SetupService.RenameTaskSection:output_type -> dutyplan.v1.RenameTaskSectionResponse
+	98,  // 191: dutyplan.v1.SetupService.MoveTaskSection:output_type -> dutyplan.v1.MoveTaskSectionResponse
+	100, // 192: dutyplan.v1.SetupService.DeleteTaskSection:output_type -> dutyplan.v1.DeleteTaskSectionResponse
+	102, // 193: dutyplan.v1.PlanService.ListPlans:output_type -> dutyplan.v1.ListPlansResponse
+	104, // 194: dutyplan.v1.PlanService.CreatePlan:output_type -> dutyplan.v1.CreatePlanResponse
+	106, // 195: dutyplan.v1.PlanService.DuplicatePlan:output_type -> dutyplan.v1.DuplicatePlanResponse
+	108, // 196: dutyplan.v1.PlanService.GetPlanFile:output_type -> dutyplan.v1.GetPlanFileResponse
+	110, // 197: dutyplan.v1.PlanService.ImportPlan:output_type -> dutyplan.v1.ImportPlanResponse
+	112, // 198: dutyplan.v1.PlanService.RestorePlan:output_type -> dutyplan.v1.RestorePlanResponse
+	115, // 199: dutyplan.v1.PlanService.GetPlan:output_type -> dutyplan.v1.GetPlanResponse
+	117, // 200: dutyplan.v1.PlanService.RenamePlan:output_type -> dutyplan.v1.RenamePlanResponse
+	119, // 201: dutyplan.v1.PlanService.DeletePlan:output_type -> dutyplan.v1.DeletePlanResponse
+	121, // 202: dutyplan.v1.PlanService.ListEvents:output_type -> dutyplan.v1.ListEventsResponse
+	123, // 203: dutyplan.v1.PlanService.AddEvents:output_type -> dutyplan.v1.AddEventsResponse
+	125, // 204: dutyplan.v1.PlanService.CopyEvent:output_type -> dutyplan.v1.CopyEventResponse
+	127, // 205: dutyplan.v1.PlanService.UpdateEvent:output_type -> dutyplan.v1.UpdateEventResponse
+	129, // 206: dutyplan.v1.PlanService.DeleteEvent:output_type -> dutyplan.v1.DeleteEventResponse
+	131, // 207: dutyplan.v1.PlanService.ListPlaces:output_type -> dutyplan.v1.ListPlacesResponse
+	133, // 208: dutyplan.v1.PlanService.SetPlaces:output_type -> dutyplan.v1.SetPlacesResponse
+	135, // 209: dutyplan.v1.PlanService.ResetPlaces:output_type -> dutyplan.v1.ResetPlacesResponse
+	137, // 210: dutyplan.v1.PlanService.SetPlacesMany:output_type -> dutyplan.v1.SetPlacesManyResponse
+	139, // 211: dutyplan.v1.PlanService.ListFields:output_type -> dutyplan.v1.ListFieldsResponse
+	141, // 212: dutyplan.v1.PlanService.AddField:output_type -> dutyplan.v1.AddFieldResponse
+	143, // 213: dutyplan.v1.PlanService.RenameField:output_type -> dutyplan.v1.RenameFieldResponse
+	145, // 214: dutyplan.v1.PlanService.MoveField:output_type -> dutyplan.v1.MoveFieldResponse
+	147, // 215: dutyplan.v1.PlanService.FreezeField:output_type -> dutyplan.v1.FreezeFieldResponse
+	149, // 216: dutyplan.v1.PlanService.DeleteField:output_type -> dutyplan.v1.DeleteFieldResponse
+	151, // 217: dutyplan.v1.PlanService.SetFieldValue:output_type -> dutyplan.v1.SetFieldValueResponse
+	153, // 218: dutyplan.v1.PlanService.ListAnswers:output_type -> dutyplan.v1.ListAnswersResponse
+	157, // 219: dutyplan.v1.PlanService.SetPersonTask:output_type -> dutyplan.v1.SetPersonTaskResponse
+	159, // 220: dutyplan.v1.PlanService.RemovePersonTask:output_type -> dutyplan.v1.RemovePersonTaskResponse
+	155, // 221: dutyplan.v1.PlanService.SetAvailability:output_type -> dutyplan.v1.SetAvailabilityResponse
+	161, // 222: dutyplan.v1.PlanService.SetNote:output_type -> dutyplan.v1.SetNoteResponse
+	163, // 223: dutyplan.v1.PlanService.SetAnswers:output_type -> dutyplan.v1.SetAnswersResponse
+	165, // 224: dutyplan.v1.DraftService.ListCells:output_type -> dutyplan.v1.ListCellsResponse
+	167, // 225: dutyplan.v1.DraftService.AddCell:output_type -> dutyplan.v1.AddCellResponse
+	169, // 226: dutyplan.v1.DraftService.DeleteCell:output_type -> dutyplan.v1.DeleteCellResponse
+	171, // 227: dutyplan.v1.DraftService.ListPools:output_type -> dutyplan.v1.ListPoolsResponse
+	173, // 228: dutyplan.v1.DraftService.SetPool:output_type -> dutyplan.v1.SetPoolResponse
+	175, // 229: dutyplan.v1.DraftService.SetLocks:output_type -> dutyplan.v1.SetLocksResponse
+	177, // 230: dutyplan.v1.DraftService.SetDraftAside:output_type -> dutyplan.v1.SetDraftAsideResponse
+	179, // 231: dutyplan.v1.DraftService.ClearDraftAside:output_type -> dutyplan.v1.ClearDraftAsideResponse
+	181, // 232: dutyplan.v1.DraftService.GetWeights:output_type -> dutyplan.v1.GetWeightsResponse
+	183, // 233: dutyplan.v1.DraftService.SetWeights:output_type -> dutyplan.v1.SetWeightsResponse
+	185, // 234: dutyplan.v1.DraftService.StartRun:output_type -> dutyplan.v1.StartRunResponse
+	187, // 235: dutyplan.v1.DraftService.ListRuns:output_type -> dutyplan.v1.ListRunsResponse
+	189, // 236: dutyplan.v1.DraftService.GetRun:output_type -> dutyplan.v1.GetRunResponse
+	191, // 237: dutyplan.v1.DraftService.PinRun:output_type -> dutyplan.v1.PinRunResponse
+	193, // 238: dutyplan.v1.DraftService.UnpinRun:output_type -> dutyplan.v1.UnpinRunResponse
+	158, // [158:239] is the sub-list for method output_type
+	77,  // [77:158] is the sub-list for method input_type
+	77,  // [77:77] is the sub-list for extension type_name
+	77,  // [77:77] is the sub-list for extension extendee
+	0,   // [0:77] is the sub-list for field type_name
 }
 
 func init() { file_dutyplan_v1_dutyplan_proto_init() }
@@ -11763,17 +13113,19 @@ func file_dutyplan_v1_dutyplan_proto_init() {
 	file_dutyplan_v1_dutyplan_proto_msgTypes[79].OneofWrappers = []any{}
 	file_dutyplan_v1_dutyplan_proto_msgTypes[87].OneofWrappers = []any{}
 	file_dutyplan_v1_dutyplan_proto_msgTypes[97].OneofWrappers = []any{}
-	file_dutyplan_v1_dutyplan_proto_msgTypes[119].OneofWrappers = []any{}
-	file_dutyplan_v1_dutyplan_proto_msgTypes[125].OneofWrappers = []any{}
-	file_dutyplan_v1_dutyplan_proto_msgTypes[137].OneofWrappers = []any{}
-	file_dutyplan_v1_dutyplan_proto_msgTypes[139].OneofWrappers = []any{}
+	file_dutyplan_v1_dutyplan_proto_msgTypes[126].OneofWrappers = []any{}
+	file_dutyplan_v1_dutyplan_proto_msgTypes[132].OneofWrappers = []any{}
+	file_dutyplan_v1_dutyplan_proto_msgTypes[144].OneofWrappers = []any{}
+	file_dutyplan_v1_dutyplan_proto_msgTypes[146].OneofWrappers = []any{}
+	file_dutyplan_v1_dutyplan_proto_msgTypes[196].OneofWrappers = []any{}
+	file_dutyplan_v1_dutyplan_proto_msgTypes[198].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_dutyplan_v1_dutyplan_proto_rawDesc), len(file_dutyplan_v1_dutyplan_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   188,
+			NumMessages:   208,
 			NumExtensions: 0,
 			NumServices:   5,
 		},

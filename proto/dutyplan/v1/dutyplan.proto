@@ -763,6 +763,14 @@ service PlanService {
   // A copy of a plan under a new name: its people and tasks, and with `table` its events, details, places, names set by
   // hand, selections, answers, notes and weights. Drafts and links are never copied. Members only.
   rpc DuplicatePlan(DuplicatePlanRequest) returns (DuplicatePlanResponse);
+  // The whole plan as a file (PlanFile), to keep or to move to another server: no drafts and no links.
+  rpc GetPlanFile(GetPlanFileRequest) returns (GetPlanFileResponse);
+  // Make a plan from a file (PlanFile); its slug comes from the name. Checked as strictly as the calls that make the same
+  // things one by one, all or nothing. Members only.
+  rpc ImportPlan(ImportPlanRequest) returns (ImportPlanResponse);
+  // Replace everything in a plan with a file (PlanFile): its name, address and links stay, its drafts are deleted. Refused
+  // while a run is in progress. It cannot be undone. Edit link.
+  rpc RestorePlan(RestorePlanRequest) returns (RestorePlanResponse);
   // One plan.
   rpc GetPlan(GetPlanRequest) returns (GetPlanResponse);
   // Rename a plan; the slug stays.
@@ -846,6 +854,139 @@ message DuplicatePlanRequest {
 }
 message DuplicatePlanResponse {
   Plan plan = 1;
+}
+
+message GetPlanFileRequest {
+  string org = 1;
+  string plan = 2;
+}
+message GetPlanFileResponse {
+  PlanFile file = 1;
+}
+
+message ImportPlanRequest {
+  string org = 1;
+  // the new plan's name; empty: the file's
+  string name = 2;
+  PlanFile file = 3;
+}
+message ImportPlanResponse {
+  Plan plan = 1;
+}
+
+message RestorePlanRequest {
+  string org = 1;
+  string plan = 2;
+  PlanFile file = 3;
+}
+message RestorePlanResponse {}
+
+// A whole plan as a file: this message as JSON (the proto's field names) is what GetPlanFile gives and ImportPlan and
+// RestorePlan take. Ids only mean something inside the file (each kind counts from 1), and the order of a list is the
+// order on the page. Drafts and links are never in it.
+message PlanFile {
+  // "dutyplan.plan"
+  string format = 1;
+  // 1
+  int32 version = 2;
+  string name = 3;
+  // the planner's weighting: only what differs from the default
+  map<string, double> weights = 4;
+  // the headings of Availability
+  repeated Section person_sections = 5;
+  repeated Person people = 6;
+  // the headings of Tasks
+  repeated Section task_sections = 7;
+  repeated Task tasks = 8;
+  // pairs of tasks on the same event; no pair = bad
+  repeated Combination combinations = 9;
+  // the details rows
+  repeated Field fields = 10;
+  repeated Event events = 11;
+
+  message Section {
+    int32 id = 1;
+    string name = 2;
+  }
+  message Person {
+    int32 id = 1;
+    string name = 2;
+    // the planner may pick them; left out = true
+    optional bool proposable = 3;
+    // 0 = none
+    int32 section = 4;
+    // the tasks they take: good | poor
+    repeated Level tasks = 5;
+  }
+  message Level {
+    int32 task = 1;
+    string level = 2;
+  }
+  message Task {
+    int32 id = 1;
+    string name = 2;
+    // the planner fills it (⚡); left out = true
+    optional bool planned = 3;
+    // 0 = none
+    int32 section = 4;
+  }
+  message Combination {
+    int32 a = 1;
+    int32 b = 2;
+    // cannot | practical
+    string level = 3;
+  }
+  message Field {
+    int32 id = 1;
+    string name = 2;
+    // stays in sight under the dates
+    bool frozen = 3;
+  }
+  message Event {
+    // YYYY-MM-DD
+    string date = 1;
+    // HH:MM or empty
+    string start_time = 2;
+    // HH:MM or empty
+    string end_time = 3;
+    repeated Detail details = 4;
+    // how many people a task needs; no place = not needed
+    repeated Place places = 5;
+    // names set by hand, and the planner's names that were locked
+    repeated Cell cells = 6;
+    // «only these can be picked»
+    repeated Selection selections = 7;
+    repeated Answer answers = 8;
+  }
+  message Detail {
+    int32 field = 1;
+    string value = 2;
+  }
+  message Place {
+    int32 task = 1;
+    int32 slots = 2;
+  }
+  message Cell {
+    int32 task = 1;
+    // a person, or 0 with a label (a text)
+    int32 person = 2;
+    string label = 3;
+    // places a text fills; 0 = 1
+    int32 fills = 4;
+    // a planner's name that was locked (a person only)
+    bool locked = 5;
+  }
+  message Selection {
+    int32 task = 1;
+    repeated int32 people = 2;
+  }
+  message Answer {
+    int32 person = 1;
+    // never | poor | good | empty
+    string level = 2;
+    // the note on the answer
+    string note = 3;
+  }
 }
 
 message GetPlanRequest {

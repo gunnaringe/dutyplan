@@ -166,7 +166,7 @@ const DRAFT_ON_SHOW: Read[] = ['GetPlan', ...RUNS];  // a new draft or a pin end
 const SECTIONS: Read[] = ['ListSections', 'ListPeople'];
 const TASK_SECTIONS: Read[] = ['ListTaskSections', 'ListTasks'];
 export const CHANGES: { [P in Write | 'RunFinished']?: Read[] } = {
-  CreateOrg: ['ListOrgs'], CreatePlan: ['ListPlans'], RenamePlan: ['GetPlan', 'ListPlans'],  // a new plan may get the address again
+  CreateOrg: ['ListOrgs'], CreatePlan: ['ListPlans'], ImportPlan: ['ListPlans'], RenamePlan: ['GetPlan', 'ListPlans'],  // a new plan may get the address again
   SetNote: ['ListAnswers'],  // a note on an answer: never in the planner's input
   SetPlaces: RUNS_TOO('ListPlaces'), ResetPlaces: RUNS_TOO('ListPlaces'), SetPlacesMany: RUNS_TOO('ListPlaces'),
   SetFieldValue: FIELDS, AddField: FIELDS, RenameField: FIELDS, MoveField: FIELDS, FreezeField: FIELDS, DeleteField: FIELDS,

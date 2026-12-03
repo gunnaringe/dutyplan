@@ -52,6 +52,16 @@ such as `my-agent/1.0`.
 
 Dates: a spreadsheet may store dates from a copied year; check the weekdays against the events' real days.
 
+## Moving a plan to another server (a plan file)
+
+A whole plan travels as one file: `PlanService/GetPlanFile` `{"org", "plan"}` answers `{"file": {...}}`, the `PlanFile` of the
+.proto (people, tasks, sections, combinations, details rows, events with places, names set by hand or locked, selections, answers,
+notes, and the weights; never drafts or links). Keep the `file` part as it is, then on the other server either
+`PlanService/ImportPlan` `{"org", "name", "file"}` (a new plan; a member; `name` "" = the file's) or
+`PlanService/RestorePlan` `{"org", "plan", "file"}` (replaces everything in that plan; its name, address and links stay, its
+drafts are deleted; an edit link may; refused while a draft is being made). The body may be up to 8 MB. A file is checked like the
+calls that make the same things, all or nothing; `file_format`/`file_version`/`file_invalid` say why one does not fit.
+
 ## Making and finishing a draft
 
 1. `DraftService/GetWeights` and, if asked («fairness matters more»), `DraftService/SetWeights` (see *The planner*; send every value you keep).
@@ -122,6 +132,8 @@ Errors are Connect errors with an HTTP status: `{"code", "message", "details": [
   people and tasks; "" = empty), `PlanService/DuplicatePlan` `{"org", "plan", "name", "table"}` (a copy; `table: true` also copies the
   events, details, places, names set by hand, selections, answers, notes and weights; never drafts or links), `PlanService/GetPlan` `{"org", "plan"}`,
   `PlanService/RenamePlan` `{"org", "plan", "name"}` (the slug stays), `PlanService/DeletePlan` `{"org", "plan"}`.
+- `PlanService/GetPlanFile` `{"org", "plan"}`, `PlanService/ImportPlan` `{"org", "name", "file"}`, `PlanService/RestorePlan`
+  `{"org", "plan", "file"}` — a whole plan as a file (see «Moving a plan to another server»).
 - `PlanService/ListEvents` `{"org", "plan"}`, `PlanService/AddEvents` `{"org", "plan", "date", "until", "every", "start_time", "end_time"}`
   (`every` N weeks until `until` makes a series, at most every 8 weeks), `PlanService/UpdateEvent` `{"org", "plan", "id", "start_time", "end_time"}`,
   `PlanService/DeleteEvent` `{"org", "plan", "id"}`.

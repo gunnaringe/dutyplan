@@ -55,6 +55,7 @@ type proc struct {
 	answer bool // an answer link may make this write
 	costly bool // counts in the dearer bucket too (making organisations, links and drafts)
 	big    bool // a bulk write: a bigger body
+	file   bool // a whole plan file: the biggest body
 	open   bool // no session needed (scope none)
 }
 
@@ -106,6 +107,9 @@ var procs = map[string]proc{
 	svc + "PlanService/ListPlans":       {scope: scopeOrg},
 	svc + "PlanService/CreatePlan":      {scope: scopeOrg, write: true},
 	svc + "PlanService/DuplicatePlan":   {scope: scopePlan, write: true}, // members only, like CreatePlan
+	svc + "PlanService/GetPlanFile":     read(scopePlan),
+	svc + "PlanService/ImportPlan":      {scope: scopeOrg, write: true, costly: true, file: true}, // members only, like CreatePlan
+	svc + "PlanService/RestorePlan":     {scope: scopePlan, write: true, link: true, costly: true, file: true},
 	svc + "PlanService/GetPlan":         read(scopePlan),
 	svc + "PlanService/RenamePlan":      write(scopePlan),
 	svc + "PlanService/DeletePlan":      write(scopePlan),

@@ -262,6 +262,20 @@ const CHOICES = {
     await dialog(orgPage).waitFor();
     await save(orgPage, '21-duplicate');
     await closeDialog(orgPage);
+    // a plan file: saved from ⚙ and chosen under New plan → From a file…, the name filled in from the file
+    step = '24-plan-file';
+    await go(tall, planPath, '.dp-table');
+    await tall.getByRole('button', { name: /Plan settings/ }).click();
+    const [planDl] = await Promise.all([tall.waitForEvent('download'), dialog(tall).getByRole('button', { name: 'Save as a file' }).click()]);
+    const planFile = path.join(dir, planDl.suggestedFilename());
+    await planDl.saveAs(planFile);
+    await closeDialog(tall);
+    await go(orgPage, '/o/' + ORG.slug);
+    const [chooser] = await Promise.all([orgPage.waitForEvent('filechooser'), orgPage.locator('form.new-plan select').selectOption({ label: 'From a file…' })]);
+    await chooser.setFiles(planFile);
+    await orgPage.waitForFunction(() => document.querySelector('form.new-plan .file-name').textContent.endsWith('.plan.json'));
+    await orgPage.fill('form.new-plan input[type=text]', 'Autumn 2015 (moved)');
+    await fromTop(orgPage, '24-plan-file', orgPage.locator('.plans'));
 
     // On a phone: the same table, narrower, scrolling sideways under the names.
     const phone = await open(await context({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }));
