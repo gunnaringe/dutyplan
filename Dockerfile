@@ -33,6 +33,8 @@ RUN uv sync --locked --no-dev --no-editable
 FROM docker.io/library/python:3.14.10-slim-trixie
 COPY --from=solver /opt/solver /opt/solver
 COPY --from=app /out/dutyplan /usr/local/bin/dutyplan
+# the demo plan and putting it back (demo/README.md): podman exec <container> python3 /usr/local/share/dutyplan/demo-restore.py <edit link>
+COPY demo/restore.py /usr/local/share/dutyplan/demo-restore.py
 # The planner and OR-Tools load from the venv alone (not from the source tree, which is not in the image).
 RUN cd / && /opt/solver/bin/python -c "import dutyplan_solver, ortools.sat.python.cp_model" \
     && install -d -o 10001 -g 10001 /data

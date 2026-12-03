@@ -369,6 +369,8 @@ message MeResponse {
   repeated Link links = 3;
   // where to make an account, if the server says
   string signup = 4;
+  // a link to a plan anyone may try (the start page's «Try the demo»), if the server says
+  string demo = 5;
 }
 
 message ListOrgsRequest {}

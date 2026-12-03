@@ -231,6 +231,12 @@ plan, main; `gen/` is the Connect client made from the .proto, committed), `solv
   and written in one transaction; `procs` gives these a `file` body cap (`MaxPlanFileBytes`, 8 MB). On the page: ⚙ *Plan settings* →
   *Save as a file* / *Replace from a file*, and *New plan* → *From a file…*. `TestThePlanFileKnowsEveryColumnOfAPlan` fails when a
   plan's table or column is added: put it in the file (both directions and the proto) or list it as left out. The `file:` mutations guard it.
+- **The demo** (2026-12-03, the user: "We will also make a demo plan which we restore nightly", then chose a timer calling
+  the API and «Try the demo» on the start page): `demo/restore.py` (stdlib; in the image as
+  `/usr/local/share/dutyplan/demo-restore.py`) makes the demo plan (the invented names of `seed-demo.sh`, dates from the coming
+  Sunday) and restores it with `RestorePlan` through an edit link, as anyone could; `--demo-url` (`Login.DemoURL`, `Me.demo`) puts
+  the link on the start page. The nightly timer belongs to the host (sermon-studio's `deploy/`), not to this server.
+  `TestTheDemoIsRestoredThroughAnEditLink` runs the script.
 - **No calendar feed** (`.ics`, subscription or download; dropped 2026-11-09). Do not suggest it again, although events have times of day now (since 2026-11-09) and a run can be pinned: the user has not asked for it again.
 - **A general tool.** Tasks, people, events and details rows are data the admin creates. No church concepts in code, data model or rules (examples in placeholders and docs are generic).
 - **No groups** (removed 2026-11-20 at the user's request; building them back is issue #9). A place set by hand is a person or a text.

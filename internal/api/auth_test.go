@@ -94,7 +94,7 @@ func newLoginEnv(t *testing.T) *loginEnv {
 	log := slog.New(slog.NewTextHandler(io.Discard, nil))
 	pl := planner.New(st, nil, 1, log)
 	h, err := NewWithLogin(st, pl, static, log, Login{Issuer: p.srv.URL, ClientID: "dutyplan", ClientSecret: "s", PublicURL: "https://plan.example/",
-		SignupURL: "https://id.example/signup"})
+		SignupURL: "https://id.example/signup", DemoURL: "https://plan.example/s/demo"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -166,7 +166,7 @@ func TestWithoutASessionOnlyThePagesAndHealthAreOpen(t *testing.T) {
 	}
 	var me map[string]any
 	e.as(nil, "GET", "/api/me", nil).json(&me)
-	if me["login"] != true || me["user"] != nil || me["signup"] != "https://id.example/signup" {
+	if me["login"] != true || me["user"] != nil || me["signup"] != "https://id.example/signup" || me["demo"] != "https://plan.example/s/demo" {
 		t.Errorf("me without a session: %v", me)
 	}
 	for _, req := range [][2]string{{"GET", "/api/orgs"}, {"POST", "/api/orgs"}, {"GET", "/api/orgs/x/plans/" + term + "/people"}, {"GET", "/api/orgs/x/stream"}} {
