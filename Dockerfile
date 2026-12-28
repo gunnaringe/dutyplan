@@ -7,7 +7,7 @@
 # (DUTYPLAN_OIDC_*) or DUTYPLAN_NO_LOGIN=1.
 
 # The Go build runs on the build machine and cross-compiles (no emulation for arm64).
-FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.4-trixie AS app
+FROM --platform=$BUILDPLATFORM docker.io/library/golang:1.27.5-trixie AS app
 ARG TARGETOS TARGETARCH
 WORKDIR /src
 COPY go.mod go.sum ./
